@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { cases } from '../../data/work';
+const groups = [
+  { k: 'system', title: 'Systems in production', lead: 'Software that organisations sign in to every working day.' },
+  { k: 'website', title: 'Websites', lead: 'Live sites for organisations in minerals, construction, exports, custody and education.' },
+  { k: 'training', title: 'Training in schools', lead: 'Robotics and AI programmes in Ugandan classrooms.' },
+] as const;
+---
+<Base title="Our work" description="Systems, websites and school programmes by Pearl Tech Hub: Rhino FMS, Direct Aid HIMS, My Vault, Helix Minerals, VNONE, ARIVANKA, Rhino Investments, Pearl Tech Foundation, and robotics at St Kizito and Kampala Quality.">
+  <PageHero eyebrow="Our work" title="Proof, not promises." lead="Every project here is live or happened. Open the systems and websites yourself; the dots show which are online right now." img="/media/photo/exhibition-build.webp" crumbs={[{ label: 'Work' }]} />
+
+  <nav class="filters wrap" aria-label="Filter work" data-reveal>
+    <a href="#system">Systems</a><a href="#website">Websites</a><a href="#training">Training</a>
+  </nav>
+
+  {groups.map((g, gi) => (
+    <section class:list={['section', { grey: gi === 1 }]} id={g.k}>
+      <div class="wrap">
+        <div class="head"><div><p class="eyebrow" data-reveal>{String(gi + 1).padStart(2, '0')}</p><h2 data-reveal>{g.title}</h2><p class="lead" data-reveal>{g.lead}</p></div></div>
+        <div class="grid g3" data-stagger="80">
+          {cases.filter((c) => c.kind === g.k).map((c) => (
+            <a class="tile wk" href={`/work/${c.slug}/`}>
+              <div class="media"><img src={c.img} alt={`${c.client}`} loading="lazy" /></div>
+              <div class="body">
+                <small class="mono muted">{c.sector}</small>
+                <h3>{c.client}</h3>
+                <p>{c.short}</p>
+                {c.ping && <span class="status" data-ping={c.ping}><i></i><span class="st">Checking…</span></span>}
+                <span class="more">Read the case <Icon name="arrow" size={16} class="arr" /></span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  .filters { display: flex; gap: 8px; padding-top: 24px; }
+  .filters a { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); font-weight: 500; font-size: .92rem; transition: background .2s, color .2s, border-color .2s; }
+  .filters a:hover { background: var(--grad); color: #000; border-color: transparent; }
+  .wk .media img { object-position: top; }
+  .wk .status { margin-bottom: 8px; }
+</style>

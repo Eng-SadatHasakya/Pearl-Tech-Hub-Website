@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { products } from '../../data/products';
+import { services } from '../../data/services';
+---
+<Base title="Solutions: products and services" description="Pearl Tech Hub products (Pearl Schools, Pearl Virtual Lab, Robotics Explorer, Pearl Verify) and services: software, websites, AI, cloud, IT support and computer labs for schools.">
+  <PageHero eyebrow="Solutions" title="Products we make. Services we deliver." lead="Our own products are live and growing. Our services cover the rest: software, websites, AI, cloud, networks, IT support and computer labs for schools." img="/media/photo/office-work.webp" crumbs={[{ label: 'Solutions' }]} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Our products</p><h2 data-reveal>Built by Pearl Tech Hub</h2></div></div>
+      <div class="prods" data-stagger="100">
+        {products.map((p, i) => (
+          <a class:list={['prod', { wide: i === 0 }]} href={`/solutions/${p.slug}/`}>
+            <div class="pm"><img src={p.hero} alt="" loading={i < 2 ? 'eager' : 'lazy'} /></div>
+            <div class="pb">
+              <small class="mono">{p.kind}</small>
+              <h3>{p.name}</h3>
+              <p>{p.short}</p>
+              {p.ping && <span class="status" data-ping={p.ping}><i></i><span class="st">Checking…</span></span>}
+              <span class="more">Explore {p.name} <Icon name="arrow" size={16} class="arr" /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section grey">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Services</p><h2 data-reveal>What our engineers do for you</h2><p class="lead" data-reveal>From a single website to a hospital system, from one laptop to a school's whole lab.</p></div></div>
+      <div class="grid g3" data-stagger="70">
+        {services.map((s) => (
+          <a class="card" href={`/services/${s.slug}/`}>
+            <span class="ic"><Icon name={s.icon} /></span>
+            <h3>{s.name}</h3><p>{s.short}</p>
+            <ul class="chips">{s.offer.slice(0, 4).map((o) => <li>{o.title}</li>)}</ul>
+            <span class="more">Learn more <Icon name="arrow" size={16} class="arr" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .prods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .prod { border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(160deg, rgba(var(--fg-rgb), .07), rgba(var(--fg-rgb), .015)); box-shadow: inset 0 0 0 1px var(--line); color: var(--hi); display: flex; flex-direction: column; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .prod:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+  .prod.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr; }
+  .pm { overflow: hidden; aspect-ratio: 16/10; background: var(--panel); }
+  .prod.wide .pm { aspect-ratio: auto; min-height: 380px; }
+  .pm img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease-out); }
+  .prod:hover .pm img { transform: scale(1.04); }
+  .pb { padding: 28px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .prod.wide .pb { padding: clamp(28px, 4vw, 56px); justify-content: center; }
+  .pb small { color: var(--orange-hi); text-transform: uppercase; font-size: .72rem; letter-spacing: .07em; }
+  .pb h3 { color: var(--hi); font-size: clamp(1.4rem, 2.4vw, 2rem); }
+  .pb p { color: #b4b4bc; }
+  .pb .status { color: #a1a1aa; }
+  .pb .more { color: var(--orange-hi); margin-top: 12px; }
+  .card .chips { margin: 0 0 16px; }
+  @media (max-width: 900px) { .prods { grid-template-columns: 1fr; } .prod.wide { grid-template-columns: 1fr; } .prod.wide .pm { min-height: 240px; } }
+</style>

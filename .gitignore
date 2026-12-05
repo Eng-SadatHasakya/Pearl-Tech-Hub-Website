@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+tools/.check/
+__pycache__/
+*.log
+.env*
+public/api/.contact-config.php
+# kept private: photos and videos (learners, children), server notes
+public/media/
+docs/DEPLOY.md

@@ -1,0 +1,217 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Loop from '../../components/Loop.astro';
+import RobotTerminal from '../../components/RobotTerminal.astro';
+import { site } from '../../data/site';
+
+const aiProjects = [
+  { title: 'Rhythm Artist', kind: 'Pose recognition', text: 'The webcam follows the learner\'s body and turns their moves into music and art.', clip: '/media/pt/ai-pose.mp4', poster: '/media/pt/ai-pose.webp', href: 'https://ide.mblock.cc/#/?cloudProjectId=4311905' },
+  { title: 'Emotion Reader', kind: 'Image recognition', text: 'A model reads a face and reacts to happy, sad or surprised expressions.', clip: '/media/pt/ai-emotion.mp4', poster: '/media/pt/ai-emotion.webp', href: 'https://ide.mblock.cc/#/?cloudProjectId=4311869' },
+];
+const core = [
+  ['Scratch Coding', '/academy/scratch-coding/'],
+  ['mBlock Coding', '/academy/mblock-coding/'],
+  ['Python Programming', '/academy/python-basics/'],
+  ['Robotics Basics', '/academy/robotics-automation/'],
+  ['Game Development for Kids', '/academy/scratch-coding/'],
+  ['AI for Kids', '/academy/ai-for-kids/'],
+];
+const highlights = [
+  { title: 'Block-based programming', img: '/media/pt/mblock-blocks.webp', body: [
+    'At Pearl Tech Hub, we introduce young learners to programming through engaging block-based platforms that make coding simple, visual and enjoyable. One of the key tools in our children\'s programmes is Scratch, developed by the MIT Media Lab and one of the most influential tools for introducing children to coding worldwide.',
+    'Building on this foundation, we use mBlock 5 by Makeblock as part of our practical training. mBlock 5 combines Scratch-style blocks with capabilities that let learners progress into Python, artificial intelligence and Internet of Things applications.',
+    'Children start with intuitive blocks while building a path toward more advanced technology and real-world digital innovation.'] },
+  { title: 'Seamless transition to Python', img: '/media/pt/one-click-python.webp', body: [
+    'Our programmes guide learners from basic programming ideas to advanced coding in a structured, practical way. Once learners are confident with blocks, they move to text-based code as the next stage of their journey.',
+    'With mBlock 5, learners switch to Python with a single click, moving from visual blocks to real Python code in the same environment, with no change of software.',
+    'Seeing how blocks translate into a real programming language builds strong foundations for more advanced software development.'] },
+  { title: 'Artificial intelligence in coding education', img: '/media/pt/mbot-banner.webp', body: [
+    'Through our partnership with Makeblock, we use mBlock 5 as one of the key platforms in our coding and robotics training for children.',
+    'Its AI features, powered by services such as Microsoft Cognitive Services and Google deep learning, let learners explore real AI ideas simply and interactively: face detection, age prediction and AI-powered games such as rock-paper-scissors.',
+    'Meeting AI early, in a beginner-friendly space, gives learners confidence and curiosity about machine learning and smart applications.'] },
+];
+const kits = [
+  { name: 'mTiny', img: '/media/pt/kit-mtiny.webp', age: '4+', text: 'Screen-free. Children learn through play.' },
+  { name: 'Codey Rocky', img: '/media/pt/kit-codey-rocky.webp', age: '6+', text: 'Block-based coding. No assembly required.' },
+  { name: 'mBot-S', img: '/media/pt/kit-mbot-s.webp', age: '6+', text: 'Block-based coding. Creation and robotics.' },
+  { name: 'mBot2', img: '/media/pt/kit-mbot2.webp', age: '8+', text: 'Block-based and Python coding. Creation and robotics.' },
+  { name: 'CyberPi', img: '/media/pt/kit-cyberpi.webp', age: '8+', text: 'Block-based and Python coding. AI and IoT.' },
+];
+const lessons = [
+  { t: 'AI Camera 2.0 Basic Projects', d: 'Explore AI Camera 2.0 with 9 projects to learn AI, and combine it with mBot2 for endless creativity.', img: '/media/pt/lesson-ai-camera.webp', href: 'https://res-us.makeblock.com/doc/course/mBot2/Projects/AI%20Camera%202.0%20Basic%20Projects.zip', f: 'ZIP' },
+  { t: 'mBot2 Future City Activity', d: 'Lead learners through technology and innovation in the Future City programme, with individual and group challenges.', img: '/media/pt/lesson-future-city.webp', href: 'https://res-us.makeblock.com/doc/course/mBot2/Lessons/mBot2%20Future%20City%20Activity.pdf', f: 'PDF' },
+  { t: 'mBot2 Summer Camp / After-school Programme', d: 'A 7-day path from robotics foundations to advanced control, ending with a robotics competition.', img: '/media/pt/lesson-summer-camp.webp', href: 'https://res-us.makeblock.com/doc/course/mBot2/After-school%20program%20guide%20for%20mBot2.pdf', f: 'PDF' },
+  { t: 'AI Text-Generation Emoji for mBot2 Rover', d: 'How AI turns text into vivid emojis, making human-computer communication more engaging.', img: '/media/pt/lesson-ai-emoji.webp', href: 'https://res-us.makeblock.com/doc/course/mBot2/Projects/AI%20Text-Generation%20Emoji%20for%20mBot2%20Rover.pdf', f: 'PDF' },
+  { t: 'mBot2 Basic Lessons', d: 'Introduces mBot2\'s features through hands-on computer science and STEAM learning.', img: '/media/pt/lesson-basics.webp', href: 'https://res-us.makeblock.com/doc/course/mBot%202%20Getting%20Started%20Activities.zip', f: 'ZIP' },
+  { t: 'mBot2 Smart World Add-on Challenges', d: 'Smart farming challenges solved with mBot2 as a robotic carrier, surveying robot or robotic arm.', img: '/media/pt/lesson-smart-world.webp', href: 'https://res-us.makeblock.com/doc/course/mBot2/Lessons/mBot2%20Smart%20World%20Add-on%20Challenges.zip', f: 'ZIP' },
+  { t: 'Organise a Robot Competition', d: 'Set up a robotics competition quickly with mBot2, the Smart World add-on pack and mBlock.', img: '/media/pt/lesson-summer-camp.webp', href: 'https://res-us.makeblock.com/doc/course/mBot2/Projects/Organize%20a%20Robot%20Competition%20for%20mBot2%20Smart%20World%20Add-on%20Pack.pdf', f: 'PDF' },
+  { t: 'mBot2 Learning Cases', d: 'Beginner-friendly examples that make programming and assembly easy.', img: '/media/pt/lesson-cases.webp', href: 'https://support.makeblock.com/hc/en-us/sections/1500001036301-mBot-Neo-mBot2', f: 'WEB' },
+  { t: 'Automated Parking Lot for mBot2', d: 'AI in education for middle school: smart parking, access control and number-plate recognition.', img: '/media/pt/lesson-parking.webp', href: 'https://res-us.makeblock.com/doc/course/mBot2/Projects/Automated%20Parking%20Lot%20for%20mBot2.zip', f: 'ZIP' },
+];
+---
+<Base title="Projects & trainings: Play. Learn. Code." description="Pearl Tech Hub projects and trainings: block coding with Scratch and mBlock 5, one-click Python, AI projects, robotics and automation with Makeblock robots, and free lesson resources." aura={0.55}>
+  <PageHero eyebrow="Where all solutions start" title="Play. Learn. Code." lead="From block-based coding to Python. For software and hardware. Supporting AI, IoT and game development." crumbs={[{ label: 'Academy', href: '/academy/' }, { label: 'Projects & trainings' }]} ghost="CODE" img="/media/pt/robot-build.webp">
+    <div class="btns" style="margin-top:28px">
+      <a class="btn" href="https://ide.mblock.cc/" data-magnetic="0.4"><Icon name="blocks" size={18} /> Code with blocks <Icon name="arrow-up-right" size={16} class="arr" /></a>
+      <a class="btn ghost" href="https://python.mblock.cc/"><Icon name="code" size={18} /> Code with Python</a>
+    </div>
+  </PageHero>
+
+  <!-- AI-supercharged learning -->
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow" data-reveal>mBlock · Scratch</p>
+        <h2 data-reveal>Learning, supercharged <em>by AI.</em></h2>
+        <p class="lead" data-reveal>Our training uses intuitive platforms like mBlock and Scratch to introduce young learners to coding in a fun, accessible way. By dragging and connecting blocks, learners quickly see their ideas become interactive games, animations and simple AI-powered projects.</p>
+        <p class="muted" data-reveal>This hands-on approach makes coding easier to grasp, builds confidence, and prepares learners for languages like Python.</p>
+        <div class="core" data-reveal>
+          <p class="eyebrow">Core training</p>
+          <ol>{core.map(([t, h], i) => <li><a href={h}><span class="mono">{String(i + 1).padStart(2, '0')}</span>{t}<Icon name="arrow" size={16} /></a></li>)}</ol>
+        </div>
+      </div>
+      <div class="ai-grid" data-stagger="120">
+        {aiProjects.map((a) => (
+          <a class="ai" href={a.href} data-cursor="Open">
+            <div class="ai-v"><Loop src={a.clip} poster={a.poster} label={`${a.title} demo`} /></div>
+            <div class="ai-b"><small class="mono">{a.kind}</small><h3>{a.title}</h3><p>{a.text}</p><span class="more">Open in mBlock <Icon name="arrow-up-right" size={16} /></span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="section grey">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Highlights</p><h2 data-reveal>From blocks to Python <em>to AI.</em></h2></div></div>
+      <div class="hl">
+        {highlights.map((h, i) => (
+          <article class:list={['hl-row', { flip: i % 2 === 1 }]}>
+            <div class="hl-img" data-mask><img src={h.img} alt="" loading="lazy" /></div>
+            <div class="hl-txt">
+              <span class="hl-n outline">{String(i + 1).padStart(2, '0')}</span>
+              <h3 data-reveal>{h.title}</h3>
+              {h.body.map((b, k) => <p data-reveal style={`--d:${k * 0.08}s`}>{b}</p>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- STEM class centre: robotics & automation -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow" data-reveal>Pearl Tech Hub STEM Class Centre</p>
+          <h2 data-reveal>Robotics <em>&amp; automation.</em></h2>
+          <p class="lead" data-reveal>Our Robotics & Automation training introduces young learners to technology through hands-on STEM. Using educational robotics platforms by Makeblock, learners combine coding, electronics and problem-solving to create intelligent machines, starting with simple interactive robots and moving on to systems programmed in blocks and Python: movement, sensors, automation and AI.</p>
+        </div>
+      </div>
+      <RobotTerminal />
+    </div>
+  </section>
+
+  <!-- Kits -->
+  <section class="section kits-sec">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>The robots we teach with</p><h2 data-reveal>A robot for <em>every age.</em></h2><p class="lead" data-reveal>Structured for each age group: from screen-free play at four to Python, AI and IoT.</p></div></div>
+      <div class="kits" data-stagger="90">
+        {kits.map((k) => (
+          <article class="kit" data-tilt="8">
+            <span class="age mono">Age {k.age}</span>
+            <img src={k.img} alt={k.name} loading="lazy" />
+            <h3>{k.name}</h3><p>{k.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Explorer -->
+  <section class="section grey">
+    <div class="wrap explorer">
+      <a class="browser" href={site.apps.robotics} data-perspective data-cursor="Launch">
+        <div class="bar"><i></i><i></i><i></i><span>pearltechhub.com/robotics</span></div>
+        <img src="/media/shot/robotics-full.webp" alt="Pearl Robotics Explorer" loading="lazy" />
+      </a>
+      <div>
+        <p class="eyebrow" data-reveal>Pearl Robotics Explorer</p>
+        <h2 data-reveal>Meet Pearl, our <em>AI voice guide.</em></h2>
+        <p class="lead" data-reveal>Explore two robots built by the Pearl Tech Hub team: an autonomous Fire-Fighting & Hazard Robot and a Bluetooth-controlled 4-DOF Robotic Arm. Rotate them in 3D, explode them into parts, and ask Pearl how everything works by voice or by typing.</p>
+        <a class="btn" href={site.apps.robotics} data-reveal data-magnetic="0.4">Launch Pearl Robotics Explorer <Icon name="arrow-up-right" size={18} class="arr" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section class="section" id="resources">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow" data-reveal>Training resources</p>
+          <h2 data-reveal>Lessons you can <em>download.</em></h2>
+          <p class="lead" data-reveal>Hands-on STEM training with a strong focus on robotics: coding, electronics and problem-solving through project-based learning with Scratch, Python and robotics kits. Tap a lesson to download a copy.</p>
+        </div>
+      </div>
+      <div class="grid g3" data-stagger="70">
+        {lessons.map((l) => (
+          <a class="tile lesson" href={l.href} data-cursor="Get">
+            <span class="badge o">{l.f}</span>
+            <div class="media"><img src={l.img} alt="" loading="lazy" /></div>
+            <div class="body"><h3>{l.t}</h3><p>{l.d}</p><span class="more">Download <Icon name="arrow" size={16} class="arr" /></span></div>
+          </a>
+        ))}
+      </div>
+      <p class="src muted small" data-reveal>Lesson materials are published by Makeblock and open on their site.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: start; }
+  .core { margin-top: 34px; padding: 26px; border-radius: 26px; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(180deg, rgba(var(--fg-rgb), .05), rgba(var(--fg-rgb), .01)); }
+  .core ol { list-style: none; padding: 0; margin: 0; }
+  .core a { display: flex; align-items: center; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--hi); font-family: var(--display); font-size: 1rem; letter-spacing: -0.02em; transition: padding .4s var(--ease-out), color .3s; }
+  .core li:last-child a { border: 0; }
+  .core a span { color: var(--champagne); font-size: .7rem; }
+  .core a :global(svg) { margin-left: auto; opacity: .4; transition: transform .4s var(--ease-out), opacity .3s; }
+  .core a:hover { padding-left: 10px; }
+  .core a:hover :global(svg) { opacity: 1; transform: translateX(4px); }
+  .ai-grid { display: grid; gap: 20px; }
+  .ai { display: grid; grid-template-columns: 1fr 1fr; border-radius: 26px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(160deg, rgba(var(--fg-rgb), .06), rgba(var(--fg-rgb), .01)); transition: transform .6s var(--ease-out), box-shadow .5s; }
+  .ai:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .2), var(--shadow-lift); }
+  .ai-v { aspect-ratio: 1; overflow: hidden; background: var(--panel); }
+  .ai-v :global(video) { width: 100%; height: 100%; object-fit: cover; }
+  .ai-b { padding: 24px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+  .ai-b small { color: var(--champagne); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
+  .ai-b h3 { font-size: 1.4rem; margin: 0; }
+  .ai-b p { color: var(--mist); margin: 0; }
+  .hl { display: grid; gap: clamp(60px, 8vw, 120px); }
+  .hl-row { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .hl-row.flip .hl-img { order: 2; }
+  .hl-img { border-radius: 28px; overflow: hidden; background: #fff; box-shadow: var(--shadow-lift); }
+  .hl-img img { width: 100%; }
+  .hl-txt { position: relative; }
+  .hl-n { position: absolute; top: -70px; right: 0; font-size: clamp(5rem, 10vw, 9rem); z-index: -1; }
+  .hl-txt h3 { font-size: clamp(1.5rem, 2.6vw, 2.3rem); font-weight: 400; }
+  .hl-txt p { color: var(--graphite); }
+  .kits { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .kit { position: relative; padding: 18px 18px 22px; border-radius: 26px; text-align: center; background: linear-gradient(180deg, rgba(var(--fg-rgb), .07), rgba(var(--fg-rgb), .015)); box-shadow: inset 0 0 0 1px var(--line); }
+  .kit img { width: 100%; aspect-ratio: 342 / 438; object-fit: cover; object-position: center 70%; border-radius: 18px; margin-bottom: 16px; }
+  .kit h3 { margin: 0 0 6px; }
+  .kit p { color: var(--mist); font-size: .9rem; margin: 0; }
+  .age { position: absolute; top: 28px; right: 28px; z-index: 2; padding: 6px 10px; border-radius: 999px; background: var(--grad); color: #000; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; }
+  .explorer { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .explorer .browser { display: block; }
+  .explorer .browser img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+  .lesson .media { aspect-ratio: 1; background: #e8f0fb; }
+  .lesson .media img { object-fit: cover; }
+  .lesson .media::after { display: none; }
+  .src { margin-top: 26px; }
+  @media (max-width: 1100px) { .kits { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 900px) { .two, .hl-row, .explorer { grid-template-columns: 1fr; } .hl-row.flip .hl-img { order: 0; } .ai { grid-template-columns: 1fr; } .kits { grid-template-columns: repeat(2, 1fr); } }
+</style>

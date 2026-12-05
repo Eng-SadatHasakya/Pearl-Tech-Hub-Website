@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Loop from '../../components/Loop.astro';
+import { programmes } from '../../data/programmes';
+import Partners from '../../components/Partners.astro';
+const young = programmes.filter((p) => p.track === 'young');
+const offer = [
+  { icon: 'robot', title: 'Robotics & coding clubs', text: 'Weekly sessions in school hours or after school: Scratch, mBlock, Python, Arduino robots and AI, with a showcase at the end of term.' },
+  { icon: 'cpu', title: 'A computer lab, on credit', text: 'No lab yet? We set one up: computers, network, internet sharing and software, with payment spread over time.' },
+  { icon: 'users', title: 'Teacher training', text: 'Your ICT and science teachers learn to run coding, robotics and Virtual Lab lessons themselves.' },
+  { icon: 'lab', title: 'Pearl Virtual Lab', text: 'Electronics, robotics, chemistry practicals, mathematics and AI on school computers and phones, even offline.' },
+  { icon: 'school', title: 'Pearl Schools', text: 'The school management system: register, marks, report cards, fees, salaries and a parent portal.' },
+  { icon: 'spark', title: 'Exhibitions & open days', text: 'Robots, Robotics Explorer on a touch screen and learners presenting their projects to parents.' },
+  { icon: 'support', title: 'IT support & CCTV', text: 'Maintenance for the lab and the office, Microsoft 365 setup and CCTV installation.' },
+  { icon: 'globe', title: 'School website', text: 'A website that shows parents what the school does, with admissions enquiries.' },
+];
+---
+<Base title="For schools: robotics, coding, AI and computer labs" description="Robotics and coding clubs, computer labs on credit, teacher training, the Pearl Virtual Lab and Pearl Schools for nursery, primary and secondary schools in Uganda.">
+  <PageHero eyebrow="Pearl Academy · For schools" title="Bring robotics, coding and AI into your school." lead="We partner with nursery, primary and secondary schools: we set up computer labs, train learners and teachers, and run exhibitions where children show what they built." clip="/media/clip/kq-robotics-class.mp4" img="/media/clip/kq-robotics-class.webp" crumbs={[{ label: 'Academy', href: '/academy/' }, { label: 'For schools' }]}>
+    <div class="btns" style="margin-top:28px" data-reveal><a class="btn" href="/contact/?topic=schools">Book a school visit <Icon name="arrow" size={18} class="arr" /></a><a class="btn ghost" href="https://wa.me/256775064854">WhatsApp</a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>What we bring</p><h2 data-reveal>Everything a school needs for tech education</h2></div></div>
+      <div class="grid g4" data-stagger="60">
+        {offer.map((o) => <div class="card"><span class="ic"><Icon name={o.icon} /></span><h3>{o.title}</h3><p>{o.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap story">
+      <div class="sv" data-mask><Loop src="/media/clip/kizito-stage.mp4" poster="/media/clip/kizito-stage.webp" label="St Kizito learners on stage" /></div>
+      <div>
+        <p class="eyebrow" data-reveal>Case: St Kizito High School, Namugongo</p>
+        <h2 data-reveal>From the first lesson to the main stage</h2>
+        <p class="lead" data-reveal>We ran robotics training at St Kizito, built a fire-fighting robot and a Robotics Explorer stand for the school exhibition, and watched learners present our AI tool to their parents from the stage.</p>
+        <a class="btn" href="/work/st-kizito-robotics/" data-reveal>Read the case <Icon name="arrow" size={18} class="arr" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section grey">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Programmes for learners</p><h2 data-reveal>Choose by age and interest</h2></div></div>
+      <div class="grid g3" data-stagger="70">
+        {young.map((p) => <a class="tile" href={`/academy/${p.slug}/`}><div class="media"><img src={p.img} alt="" loading="lazy" /></div><div class="body"><h3>{p.title}</h3><p>{p.short}</p><span class="more">Learn more <Icon name="arrow" size={16} class="arr" /></span></div></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>How it starts</p><h2 data-reveal>Four steps to your first robotics class</h2></div></div>
+      <ol class="st" data-stagger="100">
+        <li><b>Visit</b><p>We visit the school, see the space and meet the head teacher and ICT teacher.</p></li>
+        <li><b>Plan</b><p>We agree the classes, the timetable and whether a lab or kits are needed.</p></li>
+        <li><b>Set up</b><p>Computers, software, kits and the Virtual Lab are installed and tested.</p></li>
+        <li><b>Teach & show</b><p>Weekly sessions, teacher training, and a showcase for parents at the end of term.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <Partners eyebrow="Partners" title="Schools and companies who work with us" />
+</Base>
+<style>
+  .story { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .sv { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; max-height: 620px; }
+  .sv :global(video) { width: 100%; height: 100%; object-fit: cover; }
+  .st { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .st li { counter-increment: s; padding: 26px; border-radius: var(--radius-lg); border: 1px solid var(--line); position: relative; }
+  .st li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); color: var(--orange-deep); font-size: .82rem; display: block; margin-bottom: 18px; }
+  .st b { font-size: 1.2rem; display: block; margin-bottom: 6px; }
+  .st p { color: var(--steel); margin: 0; }
+  .schools ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 18px 40px; }
+  .schools li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
+  .schools img { width: 50px; height: 50px; object-fit: contain; }
+  @media (max-width: 900px) { .story { grid-template-columns: 1fr; } .st { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .st { grid-template-columns: 1fr; } }
+</style>

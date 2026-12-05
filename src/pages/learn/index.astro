@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+
+const areas = [
+  { id: 'robotics', title: 'Electronics & robotics', img: '/media/shot/lab-robotic-arm-3d.webp', url: 'lab.pearltechhub.com/robotics',
+    text: 'Learners place real parts at their real positions on a breadboard and an Arduino Uno, wire them hole by hole and write the sketch that runs them. The board runs their actual code: an LED lights only if the circuit is complete.',
+    points: ['First circuits, meters and Ohm\'s law', 'Traffic lights, buttons, buzzers, LCD screens', 'Light and temperature sensors, ultrasonic distance', 'Servos, the automatic door and the robotic arm', 'Robot cars: line follower, edge avoider, obstacle avoider with a scanning head', 'Fire-fighting robot and Bluetooth car', 'Blocks for young learners, C code for older ones', 'A free workbench to design your own build'] },
+  { id: 'ai', title: 'AI course', img: '/media/shot/lab-ai-lab.webp', url: 'lab.pearltechhub.com/ai',
+    text: 'A video course on working with AI, presented by Pearl, our robot host. Short lessons, checks after every few scenes, a try-it space for writing prompts and a certificate at the end.',
+    points: ['Eleven modules plus a bonus on the story of AI', 'How to ask AI for what you need', 'Checking answers and protecting private information', 'Certificate on completion'] },
+  { id: 'maths', title: 'Mathematics', img: '/media/shot/lab-maths-board.webp', url: 'lab.pearltechhub.com/maths',
+    text: 'Pearl teaches each lesson at a whiteboard, writing and drawing in time with her voice. Learners then try examples, drag points on live graphs and practise with questions that mark typed answers, including surds, logarithms and fractions.',
+    points: ['All 27 A-Level topics of the national syllabus', 'O-Level topics being added term by term', 'Questions generated fresh every time, at three levels', 'Read-to-me voice and "I\'m lost" help on every card', 'Timed mock exams'] },
+  { id: 'chemistry', title: 'Chemistry practicals', img: '/media/shot/lab-titration.webp', url: 'lab.pearltechhub.com/practical',
+    text: 'Practicals on a 3D lab bench with glassware at real sizes. Readings come from real chemistry: neutralisation, indicators, precipitates, gases, rates and energy changes. Each learner gets their own unknowns, and results are recorded like the practical paper.',
+    points: ['16 O-Level and 4 A-Level practicals', 'Titration with burette close-ups and a results table', 'Flame tests, salts, gases, electrolysis, crystals', 'Rates, Hess\'s law, redox and organic tests', 'Chemistry theory topics for O and A-Level'] },
+  { id: 'teachers', title: 'For teachers', img: '/media/shot/lab-teacher-dashboard.webp', url: 'lab.pearltechhub.com/teacher',
+    text: 'The teacher dashboard shows every learner\'s progress on the computer, where the class gets stuck, and which practical records are most often wrong. Reports print for parents and export to Excel.',
+    points: ['Learner profiles without passwords for shared computers', 'Class progress and "where the class gets stuck"', 'Printable learner reports and CSV export', 'Works offline: save the whole lab on a school computer'] },
+];
+---
+<Base title="Learn online: Pearl Virtual Lab" description="The Pearl Virtual Lab: electronics, Arduino robotics, an AI course, A-Level and O-Level mathematics and chemistry practicals in the browser, following the national curriculum and working offline.">
+  <PageHero eyebrow="E-learning · Pearl Virtual Lab" title="Learn by doing, in any browser." lead="Practical science, robotics, AI and mathematics for O-Level and A-Level learners, following the national curriculum. Real parts, real chemistry, the learner's own code. It works on school computers and phones, even offline." img="/media/shot/lab-first-circuit-3d.webp" crumbs={[{ label: 'Learn online' }]}>
+    <div class="btns" style="margin-top:28px" data-reveal><a class="btn" href="/contact/?topic=virtual-lab">Get access for your school <Icon name="arrow" size={18} class="arr" /></a><a class="btn ghost" href="https://www.pearltechhub.com/robotics/">Try Robotics Explorer now</a></div>
+  </PageHero>
+
+  <nav class="jump" aria-label="Lab areas">
+    <div class="wrap">{areas.map((a) => <a href={`#${a.id}`}>{a.title}</a>)}</div>
+  </nav>
+
+  {areas.map((a, i) => (
+    <section class:list={['section', { grey: i % 2 === 1 }]} id={a.id}>
+      <div class:list={['wrap', 'area', { flip: i % 2 === 1 }]}>
+        <div class="browser" data-reveal={i % 2 ? 'right' : 'left'} data-tilt="3"><div class="bar"><i></i><i></i><i></i><span>{a.url}</span></div><img src={a.img} alt={`${a.title} in the Pearl Virtual Lab`} loading={i ? 'lazy' : 'eager'} /></div>
+        <div>
+          <p class="eyebrow" data-reveal>{String(i + 1).padStart(2, '0')} · Virtual Lab</p>
+          <h2 data-reveal>{a.title}</h2>
+          <p class="lead" data-reveal>{a.text}</p>
+          <ul class="checks" data-stagger="50">{a.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section dark">
+    <div class="wrap center">
+      <p class="eyebrow" data-reveal>Growing every term</p>
+      <h2 data-reveal>Every subject of the national curriculum, practical and theory.</h2>
+      <p class="lead" data-reveal>More subjects are on the way. Schools that join now help choose what comes next.</p>
+      <div class="btns mt" style="justify-content:center" data-reveal><a class="btn" href="/contact/?topic=virtual-lab">Talk to us about access <Icon name="arrow" size={18} class="arr" /></a><a class="btn ghost" href="/solutions/virtual-lab/">Product details</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .jump { position: sticky; top: 0; z-index: 20; background: rgba(8,8,12,.7); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); }
+  .jump .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+  .jump a { white-space: nowrap; padding: 8px 14px; border-radius: 999px; font-size: .92rem; font-weight: 500; transition: background .2s, color .2s; }
+  .jump a:hover { background: var(--grad); color: #000; }
+  .area { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .area.flip > :first-child { order: 2; }
+  .area .browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .area .checks { margin-top: 20px; }
+  .center h2 { max-width: 22ch; margin-left: auto; margin-right: auto; }
+  @media (max-width: 900px) { .area { grid-template-columns: 1fr; } .area.flip > :first-child { order: 0; } }
+</style>

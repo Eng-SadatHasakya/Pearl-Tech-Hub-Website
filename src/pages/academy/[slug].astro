@@ -1,0 +1,222 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { programmes, type Programme } from '../../data/programmes';
+import ProgrammeVisual from '../../components/ProgrammeVisual.astro';
+import { extras, sessions } from '../../data/programmeExtras';
+
+export function getStaticPaths() {
+  return programmes.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Programme };
+const same = programmes.filter((o) => o.track === p.track && o.slug !== p.slug).slice(0, 3);
+const x = extras[p.slug];
+const sess = sessions[p.track];
+const trackName = p.track === 'professional' ? 'Professional programme' : 'Children & young learners';
+const schema = { '@context': 'https://schema.org', '@type': 'Course', name: p.title, description: p.short, provider: { '@type': 'Organization', name: 'Pearl Tech Hub', sameAs: 'https://www.pearltechhub.com' }, educationalLevel: p.level, teaches: p.pillars };
+---
+<Base title={p.title} description={p.short} image={p.img} schema={schema}>
+  <PageHero eyebrow={`Pearl Academy · ${trackName}`} title={p.title} lead={p.short} img={p.img} crumbs={[{ label: 'Academy', href: '/academy/' }, { label: p.title }]}>
+    <ul class="pillars" data-stagger="80">{p.pillars.map((x) => <li><Icon name="check" size={18} />{x}</li>)}</ul>
+    <div class="btns" style="margin-top:28px;--d:.4s" data-reveal>
+      <a class="btn" href={`/contact/?topic=enrol&programme=${p.slug}`}>Enrol or ask about the next intake <Icon name="arrow" size={18} class="arr" /></a>
+      <a class="btn ghost" href="#modules">See the modules</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap two">
+      <aside class="facts" data-reveal="left">
+        <div><small class="mono">Who it's for</small><p>{p.forWho}</p></div>
+        <div><small class="mono">Level</small><p>{p.level}</p></div>
+        <div><small class="mono">Where</small><p>In class at our Naguru training room, at your school or organisation, or as a group booking. Ask us about online sessions.</p></div>
+        <div><small class="mono">Dates and fees</small><p>Set per intake. <a href={`/contact/?topic=enrol&programme=${p.slug}`}>Ask for the next intake</a> and we reply with dates, times and fees.</p></div>
+        <div><small class="mono">Certificate</small><p>A Pearl Tech Hub certificate of completion for learners who finish the final project.</p></div>
+      </aside>
+      <div>
+        <p class="eyebrow" data-reveal>About the programme</p>
+        <div class="prose" data-stagger="80">{p.intro.map((t) => <p>{t}</p>)}</div>
+        <h2 class="mt" data-reveal>What you will be able to do</h2>
+        <ul class="checks" data-stagger="60">{p.outcomes.map((o) => <li>{o}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {x && (
+    <section class="section see">
+      <div class="wrap">
+        <div class="head"><div><p class="eyebrow" data-reveal>See it</p><h2 data-reveal>What this programme <em>looks like.</em></h2></div></div>
+        <div data-reveal="zoom"><ProgrammeVisual kind={x.visual.kind} slug={p.slug} caption={x.visual.caption} /></div>
+      </div>
+    </section>
+  )}
+
+  {x && (
+    <section class="section builds-sec">
+      <div class="wrap">
+        <div class="head"><div><p class="eyebrow" data-reveal>Projects</p><h2 data-reveal>What you will <em>build.</em></h2></div></div>
+        <div class="builds" data-stagger="110">
+          {x.builds.map((b, i) => (
+            <article class="bcard" data-tilt="6">
+              <span class="bn outline">{String(i + 1).padStart(2, '0')}</span>
+              <span class="ic"><Icon name={b.icon} /></span>
+              <h3>{b.title}</h3><p>{b.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section grey" id="modules">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Curriculum</p><h2 data-reveal>{p.modules.length} modules, one project</h2></div></div>
+      <ol class="mods">
+        {p.modules.map((m, i) => (
+          <li data-reveal style={`--d:${i * 0.07}s`}>
+            <details open={i === 0}>
+              <summary><span class="mn mono">Module {i + 1}</span><b>{m.title}</b><Icon name="chevron" size={20} class="cv" /></summary>
+              <ul>{m.points.map((x) => <li>{x}</li>)}</ul>
+            </details>
+          </li>
+        ))}
+      </ol>
+      <div class="project" data-reveal>
+        <span class="ic"><Icon name="bolt" /></span>
+        <div><small class="mono">Final project</small><p>{p.project}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sess">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>In class</p><h2 data-reveal>A session at <em>Pearl.</em></h2><p class="lead" data-reveal>Every session follows the same rhythm, so learners always know what comes next.</p></div></div>
+      <ol class="sline" data-draw>
+        {sess.map((st, i) => <li data-reveal style={`--d:${i * 0.15}s`}><span class="dot mono">{String(i + 1).padStart(2, '0')}</span><b>{st.t}</b><p>{st.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {x && (
+    <section class="section gal-sec">
+      <div class="wrap">
+        <div class="head"><div><p class="eyebrow" data-reveal>Real classrooms</p><h2 data-reveal>From our sessions <em>and projects.</em></h2></div><a class="btn ghost" href="https://www.tiktok.com/@pearl_tech_hub" data-reveal><Icon name="tiktok" size={18} /> More on TikTok</a></div>
+        <div class:list={['gal', `n${x.gallery.length}`]}>
+          {x.gallery.map((g, i) => (
+            <figure data-mask style={`--d:${i * 0.12}s`}>
+              {g.clip ? <video src={g.clip} poster={g.src} muted loop playsinline preload="none" data-autoplay></video> : <img src={g.src} alt={g.caption} loading="lazy" />}
+              <figcaption>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {x && (
+    <section class="section grey mats-sec">
+      <div class="wrap">
+        <div class="head"><div><p class="eyebrow" data-reveal>Materials</p><h2 data-reveal>Tools and resources <em>we use.</em></h2><p class="lead" data-reveal>Free tools to install before class, reading to go further, and a printable outline of this programme.</p></div></div>
+        <div class="mats" data-stagger="80">
+          {x.materials.map((m) => (
+            <a class="mat" href={m.href} data-cursor="Open">
+              <span class="mk mono">{m.kind}</span><b>{m.title}</b><span class="md">{m.text}</span>
+              <Icon name={m.href.startsWith('/') ? 'arrow' : 'arrow-up-right'} size={18} />
+            </a>
+          ))}
+          <button class="mat print" type="button" onclick="window.print()">
+            <span class="mk mono">PDF / print</span><b>Course outline</b><span class="md">Modules, outcomes and project on one page.</span>
+            <Icon name="external" size={18} />
+          </button>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section dark">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow" data-reveal>Tools</p>
+        <h2 data-reveal>What you will work with</h2>
+        <ul class="chips" data-stagger="40">{p.tools.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="enrol" data-reveal="right">
+        <h3>Ready to start?</h3>
+        <p>Tell us who is joining and when you can attend. We reply with the next intake, the timetable and the fees.</p>
+        <div class="btns"><a class="btn" href={`/contact/?topic=enrol&programme=${p.slug}`}>Enrol now <Icon name="arrow" size={18} class="arr" /></a><a class="btn ghost" href="https://wa.me/256775064854">WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+
+  {same.length > 0 && (
+    <section class="section tight">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>More programmes</p>
+        <div class="grid g3" data-stagger="70">
+          {same.map((o) => <a class="card" href={`/academy/${o.slug}/`}><span class="ic"><Icon name={o.icon} /></span><h3>{o.title}</h3><p>{o.short}</p><span class="more">View programme <Icon name="arrow" size={16} class="arr" /></span></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .see .head { margin-bottom: 36px; }
+  .builds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .bcard { position: relative; overflow: hidden; padding: 34px 28px 30px; border-radius: 28px; background: linear-gradient(160deg, rgba(var(--fg-rgb), .07), rgba(var(--fg-rgb), .015)); box-shadow: inset 0 0 0 1px var(--line); min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .bcard .bn { position: absolute; top: 10px; right: 18px; font-size: 5.5rem; }
+  .bcard h3 { font-size: 1.3rem; }
+  .bcard p { color: var(--mist); margin: 0; }
+  .sline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; position: relative; }
+  .sline::before { content: ''; position: absolute; left: 24px; right: 24px; top: 24px; height: 1px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 1.8s var(--ease-out); }
+  .sline.drawn::before { transform: scaleX(1); }
+  .sline .dot { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--void); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .25); color: var(--champagne); font-size: .78rem; position: relative; z-index: 1; margin-bottom: 18px; }
+  .sline b { display: block; color: var(--hi); font-family: var(--display); font-weight: 400; font-size: 1.1rem; margin-bottom: 6px; }
+  .sline p { color: var(--mist); margin: 0; font-size: .95rem; }
+  .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .gal.n4 { grid-template-columns: repeat(4, 1fr); }
+  .gal figure { margin: 0; position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--panel); }
+  .gal img, .gal video { width: 100%; height: 100%; object-fit: cover; }
+  .gal figcaption { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 12px; background: rgba(var(--bg-rgb), .6); backdrop-filter: blur(10px); font-size: .82rem; color: var(--hi); }
+  .mats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .mat { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px 22px 46px; border-radius: 22px; text-align: left; background: rgba(var(--fg-rgb), .03); box-shadow: inset 0 0 0 1px var(--line); border: 0; color: inherit; font: inherit; transition: background .3s, transform .5s var(--ease-out); }
+  .mat:hover { background: rgba(var(--fg-rgb), .07); transform: translateY(-4px); }
+  .mat .mk { font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: var(--champagne); }
+  .mat b { color: var(--hi); font-weight: 500; font-size: 1.02rem; }
+  .mat .md { color: var(--mist); font-size: .88rem; }
+  .mat :global(svg) { position: absolute; right: 18px; bottom: 16px; color: var(--mist); transition: transform .4s var(--ease-out), color .3s; }
+  .mat:hover :global(svg) { transform: translate(3px, -3px); color: var(--hi); }
+  .mat.print { background: var(--grad-soft); cursor: pointer; }
+  @media (max-width: 1000px) { .builds, .gal, .gal.n4 { grid-template-columns: 1fr 1fr; } .mats, .sline { grid-template-columns: 1fr 1fr; } .sline::before { display: none; } }
+  @media (max-width: 600px) { .builds, .gal, .gal.n4, .mats, .sline { grid-template-columns: 1fr; } }
+  @media print {
+    .see, .builds-sec, .gal-sec, .mats-sec, .sess, .section.dark, .section.tight { display: none !important; }
+  }
+  .pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pillars li { display: inline-flex; align-items: center; gap: 8px; background: rgba(var(--fg-rgb), .08); border: 1px solid rgba(var(--fg-rgb), .14); padding: 8px 14px; border-radius: 999px; font-size: .92rem; color: var(--hi); }
+  .pillars :global(svg) { color: var(--orange-hi); }
+  .two { display: grid; grid-template-columns: 1fr 1.7fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .facts { position: sticky; top: 110px; background: linear-gradient(180deg, rgba(var(--fg-rgb), .06), rgba(var(--fg-rgb), .02)); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--radius-lg); padding: 26px; display: grid; gap: 18px; }
+  .facts small { color: var(--orange-deep); text-transform: uppercase; font-size: .7rem; letter-spacing: .07em; }
+  .facts p { margin: 4px 0 0; font-size: .95rem; }
+  .mods { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: m; }
+  .mods details { background: rgba(var(--fg-rgb), .03); border-radius: 16px; border: 1px solid var(--line); overflow: hidden; transition: box-shadow .3s; }
+  .mods details[open] { box-shadow: var(--shadow); }
+  .mods summary { display: flex; align-items: center; gap: 18px; padding: 20px 24px; cursor: pointer; list-style: none; font-size: 1.08rem; }
+  .mods summary::-webkit-details-marker { display: none; }
+  .mn { color: var(--orange-deep); font-size: .76rem; min-width: 74px; }
+  .mods summary b { flex: 1; font-weight: 600; }
+  .mods :global(.cv) { transition: transform .3s var(--ease); color: var(--steel); }
+  .mods details[open] :global(.cv) { transform: rotate(180deg); }
+  .mods details ul { margin: 0; padding: 0 24px 22px 116px; display: grid; gap: 8px; color: var(--graphite); }
+  .mods details[open] ul { animation: open .45s var(--ease-out); }
+  @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+  .project { margin-top: 24px; display: flex; gap: 18px; align-items: center; background: var(--grad-soft); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .1); color: var(--hi); padding: 24px 28px; border-radius: 18px; }
+  .project .ic { margin: 0; background: var(--grad); color: #000; flex-shrink: 0; }
+  .project small { color: var(--orange-hi); text-transform: uppercase; font-size: .72rem; letter-spacing: .07em; }
+  .project p { margin: 4px 0 0; font-size: 1.05rem; }
+  .two > * { min-width: 0; }
+  .enrol { background: var(--panel); border: 1px solid #26262b; border-radius: var(--radius-lg); padding: 32px; }
+  .enrol p { color: #b4b4bc; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } .facts { position: static; } .mods details ul { padding-left: 24px; } }
+</style>

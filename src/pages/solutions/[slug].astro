@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { products, type Product } from '../../data/products';
+
+export function getStaticPaths() {
+  // Pearl Schools has its own detailed page (solutions/pearl-schools.astro)
+  return products.filter((p) => p.slug !== 'pearl-schools').map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Product };
+const others = products.filter((o) => o.slug !== p.slug);
+const ext = p.cta.href.startsWith('http');
+const schema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.name, applicationCategory: p.kind, operatingSystem: 'Web browser', description: p.short, publisher: { '@type': 'Organization', name: 'Pearl Tech Hub' }, ...(p.url ? { url: p.url } : {}) };
+---
+<Base title={`${p.name}: ${p.kind}`} description={p.short} image={p.hero} schema={schema}>
+  <PageHero eyebrow={`Product · ${p.kind}`} title={p.name} lead={p.short} crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: p.name }]}>
+    <div class="btns hb" data-reveal style="--d:.35s">
+      <a class="btn" href={p.cta.href}>{p.cta.label} <Icon name={ext ? 'arrow-up-right' : 'arrow'} size={18} class="arr" /></a>
+      {p.url && <a class="btn ghost" href={p.url}>Open {p.urlLabel} <Icon name="external" size={16} /></a>}
+    </div>
+    {p.ping && <p class="status hs" data-ping={p.ping} data-reveal style="--d:.45s"><i></i><span class="st">Checking…</span></p>}
+  </PageHero>
+
+  <section class="section showcase">
+    <div class="wrap">
+      <div class="browser big" data-reveal="zoom" data-tilt="3">
+        <div class="bar"><i></i><i></i><i></i><span>{p.heroUrl}</span></div>
+        <img src={p.hero} alt={`${p.name} screen`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow" data-reveal>Overview</p>
+        <h2 data-reveal>What {p.name} does</h2>
+      </div>
+      <div class="prose" data-stagger="80">{p.intro.map((t) => <p>{t}</p>)}
+        <ul class="chips">{p.facts.map((f) => <li>{f}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section grey">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Features</p><h2 data-reveal>Everything in one place</h2></div></div>
+      <div class="grid g3" data-stagger="60">
+        {p.features.map((f, i) => (
+          <div class="card feat"><span class="n mono">{String(i + 1).padStart(2, '0')}</span><h3>{f.title}</h3><p>{f.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {p.shots.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head"><div><p class="eyebrow" data-reveal>Real screens</p><h2 data-reveal>See it working</h2><p class="lead" data-reveal>Captured from the live system, not mock-ups.</p></div></div>
+        <div class="shots" data-stagger="80">
+          {p.shots.map((s) => (
+            <figure>
+              <div class="browser">{s.url && <div class="bar"><i></i><i></i><i></i><span>{s.url}</span></div>}<img src={s.src} alt={s.caption} loading="lazy" /></div>
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Who it's for</p><h2 data-reveal>A door for everyone who uses it</h2></div></div>
+      <div class="grid g4" data-stagger="80">
+        {p.audiences.map((a) => (
+          <div class="card"><h3>{a.who}</h3><ul class="checks">{a.points.map((x) => <li>{x}</li>)}</ul></div>
+        ))}
+      </div>
+      <div class="btns mt"><a class="btn" href={p.cta.href}>{p.cta.label} <Icon name="arrow" size={18} class="arr" /></a><a class="btn ghost" href="/contact/">Ask a question</a></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>More from Pearl Tech Hub</p>
+      <div class="grid g3" data-stagger="80">
+        {others.map((o) => (
+          <a class="card" href={`/solutions/${o.slug}/`}><span class="ic"><Icon name={o.icon} /></span><h3>{o.name}</h3><p>{o.short}</p><span class="more">Learn more <Icon name="arrow" size={16} class="arr" /></span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hb { margin-top: 28px; }
+  .hs { margin-top: 18px; color: #b4b4bc; }
+  .showcase { padding-top: 0; margin-top: -40px; position: relative; z-index: 2; }
+  .browser.big img { width: 100%; max-height: 720px; object-fit: cover; object-position: top; }
+  .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 5vw, 72px); }
+  .two .chips { margin-top: 18px; }
+  .feat .n { color: var(--orange-deep); font-size: .8rem; margin-bottom: 14px; }
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .shots figcaption { margin-top: 12px; color: var(--steel); font-size: .94rem; }
+  @media (max-width: 800px) { .two, .shots { grid-template-columns: 1fr; } .showcase { margin-top: 0; padding-top: 32px; } }
+</style>

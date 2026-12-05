@@ -1,0 +1,6 @@
+---
+// A muted looping clip that only plays while on screen. Falls back to the poster image.
+interface Props { src: string; poster: string; label: string; class?: string; }
+const { src, poster, label, class: cls } = Astro.props;
+---
+<video class={cls} src={src} poster={poster} muted loop playsinline preload="none" data-autoplay aria-label={label}></video>

@@ -1,0 +1,372 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { pillars, day, roles, finance, grading, chapters, why, security, steps, faq } from '../../data/pearlSchools';
+import { systemPlans, ugx } from '../../data/pricing';
+const plan = systemPlans.find((p) => p.id === 'sys-school')!;
+const total = chapters.reduce((n, c) => n + c.modules.length, 0);
+const demo = 'https://www.pearltechhub.com/schools/#demo';
+const schema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Pearl Schools', applicationCategory: 'School management system', operatingSystem: 'Web browser', url: 'https://sms.pearltechhub.com/', publisher: { '@type': 'Organization', name: 'Pearl Tech Hub' } };
+---
+<Base title="Pearl Schools: school management system for Ugandan schools" description="Pearl Schools runs a whole school from one place: admissions, the register, marks and report cards on the Uganda grading, fees and receipts with mobile money, payroll with NSSF and PAYE, messages, a parent portal and the Pearl Virtual Lab." image="/media/shot/sms-dashboard-01.webp" schema={schema} aura={0.15}>
+
+  <!-- HERO -->
+  <section class="ps-hero">
+    <div class="grid-lines" aria-hidden="true"></div>
+    <div class="wrap hero-g">
+      <div class="hero-t">
+        <nav class="crumbs mono" aria-label="Breadcrumb" data-reveal><a href="/">Home</a><span>/</span><a href="/solutions/">Solutions</a><span>/</span><span aria-current="page">Pearl Schools</span></nav>
+        <div class="brand" data-reveal><img src="/media/sms/logo.png" alt="Pearl Schools logo" width="64" height="98" /><span class="mono">School management system · Uganda</span></div>
+        <h1 data-chars style="opacity:0">Run your whole school from <em>one place.</em></h1>
+        <p class="lead" data-reveal style="--d:.5s">Admissions, the register, marks and report cards, fees and receipts, salaries, messages and a parent portal, in one system your staff can learn in an afternoon. Built in Kampala for nursery, primary and secondary schools.</p>
+        <div class="btns" data-reveal style="--d:.65s">
+          <a class="btn" href={demo} data-magnetic="0.4">Request a free demo <Icon name="arrow" size={18} class="arr" /></a>
+          <a class="btn ghost" href="#tour"><Icon name="play" size={16} /> Watch the 2-minute tour</a>
+        </div>
+        <p class="status" data-ping="https://sms.pearltechhub.com/" data-reveal style="--d:.8s"><i></i><span class="st">Checking…</span> <span class="muted">· sms.pearltechhub.com</span></p>
+      </div>
+      <div class="hero-v" data-reveal="right">
+        <div class="browser main-shot" data-tilt="4"><div class="bar"><i></i><i></i><i></i><span>sms.pearltechhub.com/dashboard</span></div><img src="/media/shot/sms-dashboard-01.webp" alt="The Pearl Schools dashboard" /></div>
+        <div class="fl f1"><b class="mono">07:45</b><span>Register taken</span><i class="ok">✓</i></div>
+        <div class="fl f2"><b class="mono">UGX</b><span>Receipt printed</span><i class="ok">✓</i></div>
+        <div class="fl f3"><b class="mono">D1–F9</b><span>Grades worked out</span><i class="ok">✓</i></div>
+      </div>
+    </div>
+    <ul class="wrap levels" data-stagger="50">
+      {['Nursery · competency-based', 'Primary P1–P7 · PLE', 'O-Level S1–S4 · 20/80', 'A-Level S5–S6', 'Day and boarding', 'Combined schools', 'Cambridge option'].map((l) => <li>{l}</li>)}
+    </ul>
+  </section>
+
+  <!-- THREE PILLARS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>One platform</p><h2 data-reveal>Three parts that work <em>as one.</em></h2><p class="lead" data-reveal>The office, the bursar and the classroom share one record, so a payment, a mark or an absence shows up everywhere it matters.</p></div></div>
+      <div class="pillars">
+        {pillars.map((p, i) => (
+          <article class="pl" data-reveal style={`--d:${i * 0.1}s`}>
+            <div class="pl-shot"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>{p.url}</span></div><img src={p.img} alt={`${p.name} screen`} loading="lazy" /></div></div>
+            <div class="pl-b">
+              <span class="pn mono">0{i + 1} · {p.tag}</span>
+              <h3>Pearl Schools <em class="serif">{p.name}</em></h3>
+              <p>{p.text}</p>
+              <ul class="checks">{p.points.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TOUR VIDEO -->
+  <section class="section grey" id="tour">
+    <div class="wrap tour">
+      <div>
+        <p class="eyebrow" data-reveal>The tour</p>
+        <h2 data-reveal>A school day, <em>in two minutes.</em></h2>
+        <p class="lead" data-reveal>The real system with a demo school, narrated: the morning dashboard, the register, marks, a fee payment and the parent at home.</p>
+        <a class="btn ghost" href="https://www.pearltechhub.com/schools/guide/" data-reveal>Open the full user guide <Icon name="arrow-up-right" size={16} /></a>
+      </div>
+      <div class="vid" data-reveal="zoom">
+        <video controls preload="none" poster="/media/sms/tour-poster.webp" playsinline>
+          <source src="/media/sms/pearl-schools-tour.mp4" type="video/mp4" />
+          <track kind="captions" src="/media/sms/tour-captions.vtt" srclang="en" label="English" default />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- A SCHOOL DAY -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>A school day in Pearl Schools</p><h2 data-reveal>From the morning register <em>to the parent at night.</em></h2><p class="lead" data-reveal>Pick a moment to see the real screen.</p></div></div>
+      <div class="day" data-tabs>
+        <div class="day-l" role="tablist" aria-label="Moments of the school day">
+          {day.map((d) => <button role="tab" type="button"><span class="mono">{d.time}</span><b>{d.title}</b><small>{d.text}</small></button>)}
+        </div>
+        <div class="day-r">
+          {day.map((d) => (
+            <div role="tabpanel" class="dp"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>{d.url}</span></div><img src={d.img} alt={`${d.title} in Pearl Schools`} loading="lazy" /></div></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section class="section grey">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>A door for everyone</p><h2 data-reveal>Each person sees <em>what their job needs.</em></h2><p class="lead" data-reveal>A teacher never sees the school's money, and a parent only ever sees their own children.</p></div></div>
+      <div class="roles" data-tabs>
+        <div class="rt-tabs" role="tablist" aria-label="Who uses Pearl Schools">
+          {roles.map((r) => <button role="tab" type="button" data-hash={r.id}>{r.who}</button>)}
+        </div>
+        {roles.map((r) => (
+          <div role="tabpanel" class="rp">
+            <div><h3>{r.who}: <em class="serif">{r.line}</em></h3><ul class="checks">{r.points.map((x) => <li>{x}</li>)}</ul></div>
+            <div class="browser"><div class="bar"><i></i><i></i><i></i><span>sms.pearltechhub.com</span></div><img src={r.img} alt={`${r.who} screen`} loading="lazy" /></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FINANCE -->
+  <section class="section">
+    <div class="wrap fin">
+      <div>
+        <p class="eyebrow" data-reveal>Pearl Schools Finance</p>
+        <h2 data-reveal>Every shilling, <em>accounted for.</em></h2>
+        <p class="lead" data-reveal>Fees, receipts, balances, salaries and the school's books, worked out on Uganda's rules and the payment methods parents really use.</p>
+        <div class="fgrid" data-stagger="70">{finance.map((f) => <div class="fc"><b>{f.title}</b><span>{f.text}</span></div>)}</div>
+      </div>
+      <div class="fin-v" data-reveal="right">
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span>sms.pearltechhub.com/payments</span></div><img src="/media/shot/sms-payments-10.webp" alt="Fee payment and receipt" loading="lazy" /></div>
+        <div class="receipt mono" aria-hidden="true">
+          <b>RECEIPT No. 004218</b>
+          <span>Tuition · Term II</span><span>Transport</span>
+          <span class="pay">Paid by MTN MoMo · ref 7G2…</span>
+          <i>Balance carried forward</i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRADING -->
+  <section class="section grey">
+    <div class="wrap grade">
+      <div>
+        <p class="eyebrow" data-reveal>Made for how Ugandan schools work</p>
+        <h2 data-reveal>Not a foreign system <em>with the currency changed.</em></h2>
+        <ul class="checks" data-stagger="60">
+          <li>D1 to F9 for primary; A to E for O-Level, coursework out of 20 and exam out of 80, added up for you</li>
+          <li>Competency-based nursery assessment, with no exam marks</li>
+          <li>Tuition, boarding, transport and meals per class and term</li>
+          <li>Payroll with NSSF and PAYE on the Uganda bands</li>
+          <li>SMS and WhatsApp through Africa's Talking, email through Brevo</li>
+          <li>Report cards with the grading key and official descriptors</li>
+        </ul>
+      </div>
+      <div class="scales" data-reveal="right">
+        <div class="scale"><p class="mono">Primary P1–P7</p>{grading.primary.map(([g, r], i) => <div class="row" style={`--w:${100 - i * 8}%`}><b>{g}</b><span>{r}</span><i></i></div>)}</div>
+        <div class="scale"><p class="mono">O-Level S1–S4</p>{grading.olevel.map(([g, r], i) => <div class="row" style={`--w:${100 - i * 14}%`}><b>{g}</b><span>{r}</span><i></i></div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARN / VIRTUAL LAB -->
+  <section class="section vl-band">
+    <div class="wrap vl">
+      <div class="vl-img" data-mask><img src="/media/shot/lab-titration.webp" alt="A chemistry practical in the Pearl Virtual Lab" loading="lazy" /></div>
+      <div>
+        <p class="eyebrow" data-reveal>Pearl Schools Learn</p>
+        <h2 data-reveal>Learn is becoming the <em>Pearl Virtual Lab.</em></h2>
+        <p class="lead" data-reveal>Learners wire real parts and code robots, carry out chemistry practicals on a 3D bench, and learn A-Level Maths from Pearl, their virtual teacher, right next to the register and the report card.</p>
+        <ul class="chips" data-stagger="40">{['Robotics & IoT', 'Chemistry practicals', 'A-Level Mathematics', 'Robot cars', 'Electronics', 'AI course', 'Teacher dashboard', 'Works offline'].map((c) => <li>{c}</li>)}</ul>
+        <div class="btns mt"><a class="btn" href="/learn/">Explore the Virtual Lab <Icon name="arrow" size={18} class="arr" /></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL MODULES -->
+  <section class="section grey" id="modules">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Everything inside</p><h2 data-reveal>{total} modules, <em>each with a narrated guide.</em></h2><p class="lead" data-reveal>Every module has a chapter in the user guide: watch it narrated, or read the printable steps.</p></div><a class="btn ghost" href="https://www.pearltechhub.com/schools/guide/" data-reveal>Open the guide <Icon name="arrow-up-right" size={16} /></a></div>
+      <div class="filters" role="group" aria-label="Filter modules by role" data-filter>
+        {['Everyone', 'Admin', 'Bursar', 'Teacher', 'Parent'].map((f, i) => <button type="button" class:list={{ on: i === 0 }} data-f={i === 0 ? '' : f}>{f}</button>)}
+      </div>
+      <div class="chapters">
+        {chapters.map((c, ci) => (
+          <div class="chap">
+            <p class="ct mono">{String(ci + 1).padStart(2, '0')} · {c.title}</p>
+            <div class="mods">
+              {c.modules.map((m) => (
+                <a class="mod" href="https://www.pearltechhub.com/schools/guide/" data-who={m.who}>
+                  <span class="mn mono">{String(m.n).padStart(2, '0')}</span>
+                  <b>{m.title}</b><small>{m.text}</small>
+                  <span class="mw mono">{m.who}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY + SECURITY -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Why schools choose Pearl Schools</p><h2 data-reveal>People who know <em>Ugandan schools.</em></h2></div></div>
+      <div class="grid g3" data-stagger="70">{why.map((w) => <div class="card"><span class="ic"><Icon name={w.icon} /></span><h3>{w.title}</h3><p>{w.text}</p></div>)}</div>
+      <div class="sec">
+        <div><p class="eyebrow" data-reveal>Your records stay your school's</p><h3 data-reveal>Learners' names, marks and fees are sensitive. Pearl Schools keeps each school apart, and shows you when our own team has looked.</h3></div>
+        <div class="sec-g" data-stagger="70">{security.map((s) => <div><Icon name="lock" size={20} /><b>{s.title}</b><span>{s.text}</span></div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONBOARDING + PRICE -->
+  <section class="section grey">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Getting started</p><h2 data-reveal>We come <em>to your school.</em></h2></div></div>
+      <ol class="steps" data-draw>{steps.map((s, i) => <li data-reveal style={`--d:${i * 0.12}s`}><span class="dot mono">{String(i + 1).padStart(2, '0')}</span><b>{s.title}</b><p>{s.text}</p></li>)}</ol>
+      <div class="price" data-reveal>
+        <div><small class="mono">Guide price</small><b>from {ugx(plan.price!)}</b><span class="mono">{plan.unit} · {plan.extra}</span></div>
+        <div class="btns"><a class="btn" href={demo}>Request a free demo <Icon name="arrow" size={18} class="arr" /></a><a class="btn ghost" href="/pricing/#systems">All prices</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="wrap faq-w">
+      <div><p class="eyebrow" data-reveal>Questions schools ask us</p><h2 data-reveal>Before you <em>sign up.</em></h2><p class="lead" data-reveal>Something else? <a href="/contact/?topic=pearl-schools">Ask us</a> or WhatsApp +256 775 064 854.</p></div>
+      <div class="faq">{faq.map(([q, a], i) => <details open={i === 0} data-reveal style={`--d:${i * 0.04}s`}><summary>{q}<Icon name="chevron" size={18} /></summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  function filters() {
+    document.querySelectorAll<HTMLElement>('[data-filter]').forEach((g) => {
+      if (g.dataset.on) return; g.dataset.on = '1';
+      g.addEventListener('click', (e) => {
+        const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+        g.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+        const f = b.dataset.f || '';
+        document.querySelectorAll<HTMLElement>('.mod').forEach((m) => { const show = !f || (m.dataset.who || '').includes(f) || (m.dataset.who || '') === 'Everyone'; m.classList.toggle('dim', !show); });
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', filters);
+</script>
+
+<style>
+  .ps-hero { position: relative; padding: clamp(150px, 16vw, 210px) 0 50px; overflow: hidden; }
+  .hero-g { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 4vw, 64px); align-items: center; position: relative; }
+  .crumbs { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); display: flex; gap: 10px; margin-bottom: 24px; }
+  .crumbs a:hover { color: var(--champagne); }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+  .brand img { width: 52px; height: auto; filter: drop-shadow(0 0 18px rgba(255,140,60,.5)); }
+  .brand span { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--champagne); }
+  .hero-t h1 { font-size: clamp(2.3rem, 4.8vw, 4.6rem); }
+  .hero-t .status { margin-top: 22px; }
+  .hero-v { position: relative; }
+  .main-shot img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+  .fl { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 16px; background: rgba(var(--bg-rgb), .7); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .14), 0 20px 40px -20px rgba(0,0,0,.8); font-size: .86rem; animation: floaty 7s ease-in-out infinite; }
+  .fl b { color: var(--champagne); font-size: .78rem; }
+  .fl .ok { color: var(--ok); font-style: normal; }
+  .f1 { left: -28px; top: 14%; } .f2 { right: -18px; top: 46%; animation-delay: -2.5s; } .f3 { left: 8%; bottom: -24px; animation-delay: -5s; }
+  @keyframes floaty { 50% { transform: translateY(-10px); } }
+  .levels { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 60px; }
+  .levels li { padding: 9px 16px; border-radius: 999px; font-size: .84rem; color: var(--graphite); box-shadow: inset 0 0 0 1px var(--line); background: rgba(var(--fg-rgb), .03); }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pl { border-radius: 28px; overflow: hidden; background: linear-gradient(170deg, rgba(var(--fg-rgb), .07), rgba(var(--fg-rgb), .015)); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; transition: transform .6s var(--ease-out), box-shadow .5s; }
+  .pl:hover { transform: translateY(-8px); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .2), var(--shadow-lift); }
+  .pl-shot { padding: 18px 18px 0; }
+  .pl-shot .browser img { aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+  .pl-b { padding: 24px 26px 30px; display: flex; flex-direction: column; gap: 12px; }
+  .pn { color: var(--champagne); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
+  .pl-b h3 { font-size: 1.4rem; margin: 0; }
+  .pl-b h3 :global(em) { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1.12em; }
+  .pl-b p { color: var(--mist); margin: 0; }
+  .pl-b .checks { gap: 9px; font-size: .92rem; }
+
+  .tour { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .vid { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lift); background: #000; }
+  .vid video { width: 100%; display: block; aspect-ratio: 16/9; }
+
+  .day { display: grid; grid-template-columns: 380px 1fr; gap: 28px; align-items: start; }
+  .day-l { display: grid; gap: 6px; }
+  .day-l button { display: grid; grid-template-columns: 74px 1fr; gap: 2px 14px; text-align: left; padding: 14px 16px; border-radius: 16px; border: 0; background: transparent; color: inherit; font: inherit; transition: background .3s, box-shadow .3s; }
+  .day-l button span { grid-row: span 2; color: var(--champagne); font-size: .8rem; padding-top: 2px; }
+  .day-l button b { color: var(--hi); font-weight: 500; }
+  .day-l button small { color: var(--mist); font-size: .84rem; display: none; }
+  .day-l button[aria-selected='true'] { background: rgba(var(--fg-rgb), .06); box-shadow: inset 2px 0 0 var(--amber), inset 0 0 0 1px var(--line); }
+  .day-l button[aria-selected='true'] small { display: block; }
+  .day-r .browser img { aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+  .dp:not([hidden]) { animation: swap .6s var(--ease-out); }
+  @keyframes swap { from { opacity: 0; transform: translateY(12px) scale(.99); filter: blur(6px); } }
+
+  .rt-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); background: rgba(var(--fg-rgb), .03); margin-bottom: 30px; }
+  .rt-tabs button { border: 0; background: none; color: var(--graphite); padding: 11px 20px; border-radius: 999px; font: inherit; font-weight: 500; transition: background .3s, color .3s; }
+  .rt-tabs button[aria-selected='true'] { background: var(--grad); color: #000; }
+  .rp { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 4vw, 60px); align-items: center; }
+  .rp:not([hidden]) { animation: swap .6s var(--ease-out); }
+  .rp h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 400; }
+  .rp h3 :global(em) { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rp .browser img { aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+
+  .fin { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+  .fc { padding: 18px; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line); background: rgba(var(--fg-rgb), .03); display: grid; gap: 6px; }
+  .fc b { color: var(--hi); font-weight: 500; }
+  .fc span { color: var(--mist); font-size: .9rem; }
+  .fin-v { position: relative; }
+  .fin-v .browser img { aspect-ratio: 4/3; object-fit: cover; object-position: top; }
+  .receipt { position: absolute; right: -16px; bottom: -36px; width: 230px; padding: 16px 18px; border-radius: 6px 6px 16px 16px; background: #f6f2ea; color: #222; font-size: .72rem; display: grid; gap: 6px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.9); transform: rotate(3deg); animation: floaty 8s ease-in-out infinite; }
+  .receipt b { font-size: .78rem; } .receipt .pay { color: #1a7f4b; font-weight: 600; } .receipt i { color: #888; }
+
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .scales { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .scale { padding: 20px; border-radius: 22px; box-shadow: inset 0 0 0 1px var(--line); background: rgba(var(--fg-rgb), .03); display: grid; gap: 6px; align-content: start; }
+  .scale p { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--champagne); margin: 0 0 6px; }
+  .row { position: relative; display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 8px; font-size: .86rem; overflow: hidden; }
+  .row b { color: var(--hi); font-family: var(--mono); font-weight: 500; position: relative; z-index: 1; } .row span { color: var(--graphite); position: relative; z-index: 1; }
+  .row i { position: absolute; inset: 0; width: var(--w); background: linear-gradient(90deg, rgba(255,173,92,.22), rgba(178,107,255,.12)); border-radius: 8px; }
+
+  .vl { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .vl-img { border-radius: 28px; overflow: hidden; aspect-ratio: 4/3; box-shadow: var(--shadow-lift); }
+  .vl-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+  .filters button { border: 0; padding: 9px 16px; border-radius: 999px; background: rgba(var(--fg-rgb), .04); box-shadow: inset 0 0 0 1px var(--line); color: var(--graphite); font: inherit; font-size: .88rem; }
+  .filters button.on { background: var(--grad); color: #000; box-shadow: none; }
+  .chapters { display: grid; gap: 34px; }
+  .ct { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--champagne); margin: 0 0 14px; }
+  .mods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .mod { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 40px; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line); background: rgba(var(--fg-rgb), .03); transition: background .3s, transform .5s var(--ease-out), opacity .4s; }
+  .mod:hover { background: rgba(var(--fg-rgb), .07); transform: translateY(-4px); }
+  .mod.dim { opacity: .18; }
+  .mn { color: var(--dim); font-size: .7rem; }
+  .mod b { color: var(--hi); font-weight: 500; font-size: .98rem; line-height: 1.3; }
+  .mod small { color: var(--mist); font-size: .84rem; }
+  .mw { position: absolute; left: 18px; bottom: 14px; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--champagne); }
+
+  .sec { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 5vw, 72px); margin-top: 80px; padding: 40px; border-radius: 30px; background: var(--grad-soft); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .1); }
+  .sec h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 400; line-height: 1.3; }
+  .sec-g { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .sec-g > div { display: grid; gap: 6px; }
+  .sec-g :global(svg) { color: var(--champagne); }
+  .sec-g b { color: var(--hi); font-weight: 500; } .sec-g span { color: var(--graphite); font-size: .9rem; }
+
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; position: relative; }
+  .steps::before { content: ''; position: absolute; left: 24px; right: 24px; top: 24px; height: 1px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 1.8s var(--ease-out); }
+  .steps.drawn::before { transform: scaleX(1); }
+  .steps .dot { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--void); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .25); color: var(--champagne); font-size: .78rem; position: relative; z-index: 1; margin-bottom: 18px; }
+  .steps b { display: block; color: var(--hi); font-family: var(--display); font-weight: 400; margin-bottom: 6px; }
+  .steps p { color: var(--mist); margin: 0; font-size: .94rem; }
+  .price { margin-top: 60px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 28px 32px; border-radius: 26px; box-shadow: inset 0 0 0 1px var(--line); background: rgba(var(--fg-rgb), .03); }
+  .price small { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); display: block; }
+  .price b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.4rem); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .price span { font-size: .78rem; color: var(--champagne); }
+
+  .faq-w { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .faq { display: grid; gap: 10px; }
+  .faq details { border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line); background: rgba(var(--fg-rgb), .03); overflow: hidden; }
+  .faq summary { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 18px 22px; cursor: pointer; list-style: none; color: var(--hi); font-weight: 500; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary :global(svg) { flex-shrink: 0; transition: transform .4s var(--ease-out); color: var(--mist); }
+  .faq details[open] summary :global(svg) { transform: rotate(180deg); }
+  .faq p { margin: 0; padding: 0 22px 20px; color: var(--graphite); }
+
+  @media (max-width: 1100px) { .pillars { grid-template-columns: 1fr; } .mods { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px) {
+    .hero-g, .tour, .day, .rp, .fin, .grade, .vl, .sec, .faq-w { grid-template-columns: 1fr; }
+    .fl { display: none; } .receipt { display: none; }
+    .steps { grid-template-columns: 1fr 1fr; } .steps::before { display: none; }
+    .day-l button small { display: none !important; }
+  }
+  @media (max-width: 560px) { .mods, .fgrid, .scales, .sec-g, .steps { grid-template-columns: 1fr; } }
+</style>

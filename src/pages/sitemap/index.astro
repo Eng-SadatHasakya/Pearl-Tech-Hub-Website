@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { products } from '../../data/products';
+import { services } from '../../data/services';
+import { programmes } from '../../data/programmes';
+import { cases } from '../../data/work';
+import { posts } from '../../data/posts';
+const groups: [string, [string, string][]][] = [
+  ['Main', [['Home', '/'], ['Solutions', '/solutions/'], ['Academy', '/academy/'], ['For schools', '/academy/for-schools/'], ['Learn online', '/learn/'], ['Work', '/work/'], ['About us', '/company/'], ['Careers', '/company/careers/'], ['Insights', '/insights/'], ['Contact', '/contact/'], ['Pricing', '/pricing/'], ['Projects & trainings', '/academy/projects-trainings/'], ['Privacy', '/privacy/'], ['Terms', '/terms/']]],
+  ['Products', products.map((p) => [p.name, `/solutions/${p.slug}/`])],
+  ['Services', services.map((s) => [s.name, `/services/${s.slug}/`])],
+  ['Programmes', programmes.map((p) => [p.title, `/academy/${p.slug}/`])],
+  ['Work', cases.map((c) => [c.client, `/work/${c.slug}/`])],
+  ['Insights', posts.map((p) => [p.title, `/insights/${p.slug}/`])],
+];
+---
+<Base title="Site map" description="Every page on pearltechhub.com.">
+  <PageHero eyebrow="Site map" title="Every page on this site" crumbs={[{ label: 'Site map' }]} />
+  <section class="section"><div class="wrap grid g3">
+    {groups.map(([t, links]) => <div><h2 class="h">{t}</h2><ul>{links.map(([l, h]) => <li><a class="link" href={h}>{l}</a></li>)}</ul></div>)}
+  </div></section>
+</Base>
+<style>
+  .h { font-size: 1.2rem; }
+  ul { padding-left: 1.1em; display: grid; gap: 6px; }
+</style>

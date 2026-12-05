@@ -1,0 +1,48 @@
+---
+// The partner logos exactly as on the live pearltechhub.com, shown large on glowing cards.
+import { partners } from '../data/work';
+interface Props { title?: string; eyebrow?: string; }
+const { title = 'Trusted by the schools and companies we build for', eyebrow = 'Partners' } = Astro.props;
+---
+<section class="partners">
+  <div class="wrap">
+    <div class="ph">
+      <p class="eyebrow" data-reveal>{eyebrow}</p>
+      <h2 data-reveal>{title.split(' ').slice(0, -2).join(' ')} <em>{title.split(' ').slice(-2).join(' ')}</em></h2>
+    </div>
+    <ul class="pg" data-stagger="90">
+      {partners.map((p) => (
+        <li>
+          <a href={p.href} class="pc" data-tilt="8" data-cursor="View">
+            <span class="glow" aria-hidden="true"></span>
+            <img src={p.logo} alt={p.name} width="360" height="180" loading="lazy" />
+            <span class="sheen" aria-hidden="true"></span>
+          </a>
+          <p><b class="notranslate" translate="no">{p.name}</b><span class="mono">{p.kind}</span></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .partners { padding: clamp(56px, 9vw, 130px) 0; position: relative; }
+  .ph { text-align: center; margin-bottom: clamp(36px, 5vw, 64px); }
+  .ph h2 { font-size: clamp(1.6rem, 3.2vw, 2.8rem); max-width: 26ch; margin: 0 auto; }
+  .pg { --cols: 5; --g: clamp(14px, 1.8vw, 26px); list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--g) * 1.4) var(--g); }
+  .pg li { min-width: 0; width: calc((100% - (var(--cols) - 1) * var(--g)) / var(--cols)); }
+  .pc { position: relative; display: block; border-radius: 26px; isolation: isolate; transform-style: preserve-3d; }
+  .pc img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; border-radius: 22px; position: relative; z-index: 1;
+    box-shadow: 0 30px 60px -28px rgba(0,0,0,.9), 0 0 0 1px rgba(var(--fg-rgb), .12); transition: transform .7s var(--ease-out); }
+  .glow { position: absolute; inset: 8% 6%; z-index: 0; border-radius: 30px; background: var(--grad); filter: blur(26px); opacity: .18; transition: opacity .6s, inset .6s var(--ease-out); }
+  .pc:hover .glow { opacity: .6; inset: -2%; }
+  .pc:hover img { transform: translateZ(30px) scale(1.03); }
+  .sheen { position: absolute; inset: 0; z-index: 2; border-radius: 22px; overflow: hidden; pointer-events: none; }
+  .sheen::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(105deg, transparent, rgba(var(--fg-rgb), .55), transparent); transform: skewX(-18deg); }
+  .pc:hover .sheen::after { animation: sheen 1s var(--ease-out); }
+  @keyframes sheen { to { left: 130%; } }
+  .pg p { margin: 16px 4px 0; display: flex; flex-direction: column; gap: 2px; text-align: center; }
+  .pg p b { font-weight: 500; color: var(--hi); font-size: .92rem; }
+  .pg p span { font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: var(--champagne); }
+  @media (max-width: 1000px) { .pg { --cols: 3; } }
+  @media (max-width: 600px) { .pg { --cols: 2; } }
+</style>

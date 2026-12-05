@@ -1,0 +1,162 @@
+---
+import PromoPop from '../components/PromoPop.astro';
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { searchIndex } from '../data/search';
+
+interface Props { title: string; description: string; image?: string; noindex?: boolean; schema?: object; aura?: number; }
+const { title, description, image = '/media/og/og-default.jpg', noindex = false, schema, aura = 0 } = Astro.props;
+const fullTitle = title === site.name ? `${site.name} · Software, AI, interactive experiences and tech training` : `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const img = new URL(image, site.url).href;
+// Local business details for Google (matches the Google Business Profile: same name, address, phone)
+const org = {
+  '@context': 'https://schema.org', '@type': ['Organization', 'ProfessionalService'], '@id': `${site.url}/#org`,
+  name: site.name, url: site.url, logo: `${site.url}/icon-512.png`, image: `${site.url}/media/og/og-default.jpg`,
+  email: site.email, telephone: site.phones[0].tel, foundingDate: String(site.founded), priceRange: 'UGX',
+  address: { '@type': 'PostalAddress', streetAddress: 'Plot 6, Naguru 3A Vale Road', addressLocality: 'Kampala', addressRegion: 'Central Region', addressCountry: 'UG' },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: site.openingHours.days, opens: site.openingHours.opens, closes: site.openingHours.closes }],
+  areaServed: [{ '@type': 'City', name: 'Kampala' }, { '@type': 'Country', name: 'Uganda' }],
+  sameAs: [site.social.tiktok, site.social.youtube, site.googleBusiness, ...Object.values(site.reviews)].filter(Boolean),
+};
+// Set these in .env (see docs/LAUNCH.md); nothing is added while they are empty
+const env = import.meta.env;
+const googleVerify = env.PUBLIC_GOOGLE_SITE_VERIFICATION as string | undefined;
+const bingVerify = env.PUBLIC_BING_SITE_VERIFICATION as string | undefined;
+const clarityId = env.PUBLIC_CLARITY_ID as string | undefined;
+// preview build for new.pearltechhub.com (PUBLIC_PREVIEW=1): keep every page out of search engines
+const preview = env.PUBLIC_PREVIEW === '1';
+---
+<!doctype html>
+<html lang="en-UG" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {(noindex || preview) && <meta name="robots" content="noindex, nofollow" />}
+  {googleVerify && <meta name="google-site-verification" content={googleVerify} />}
+  {bingVerify && <meta name="msvalidate.01" content={bingVerify} />}
+  {clarityId && <meta name="pth-clarity" content={clarityId} />}
+  <meta name="theme-color" content="#050507" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f4ef" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-180.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/fonts/unbounded-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={img} />
+  <meta property="og:locale" content="en_UG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  <script is:inline>
+    document.documentElement.classList.remove('no-js');
+    (function () {
+      var t = null; try { t = localStorage.getItem('pth:theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+      if (!window.__pthTheme) {
+        window.__pthTheme = 1;
+        // page changes replace <html> attributes: carry the theme over to the incoming page
+        document.addEventListener('astro:before-swap', function (e) { e.newDocument.documentElement.dataset.theme = document.documentElement.dataset.theme; });
+      }
+    })();
+  </script>
+  <ClientRouter fallback="swap" />
+</head>
+<body>
+  <canvas id="aura" aria-hidden="true" transition:persist="aura"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <Header />
+  <main id="main" transition:name="main" data-aura={aura}>
+    <slot />
+  </main>
+  <Footer />
+
+  <dialog class="search" aria-label="Search Pearl Tech Hub" data-search transition:persist="search">
+    <div class="sx-in">
+      <label class="sx-field"><Icon name="search" size={20} /><input type="search" placeholder="Search products, programmes, services…" autocomplete="off" data-search-input /><kbd>Esc</kbd></label>
+      <ul class="sx-res" data-search-results role="listbox"></ul>
+      <p class="sx-hint mono">Try “cloud”, “robotics”, “3D”, “cybersecurity”</p>
+    </div>
+  </dialog>
+  <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)} />
+
+  <PromoPop />
+  <div class="cookie" hidden data-cookie transition:persist="cookie">
+    {clarityId ? (
+      <>
+        <p><b>Cookies.</b> We use Microsoft Clarity to see how visitors use the site, so we can improve it, only if you accept. No advertising. <a href="/privacy/#cookies">Privacy</a></p>
+        <div class="ck-btns"><button class="ck ghost" type="button" data-cookie-ok>Only necessary</button><button class="ck" type="button" data-cookie-all>Accept</button></div>
+      </>
+    ) : (
+      <>
+        <p><b>Cookies.</b> Only what the site needs: Cloudflare's security check on our forms may set a cookie. No advertising trackers. <a href="/privacy/">Privacy</a></p>
+        <button class="ck" type="button" data-cookie-ok>OK</button>
+      </>
+    )}
+  </div>
+  <div class="cursor" aria-hidden="true" transition:persist="cursor"><span></span></div>
+  <div class="cursor-dot" aria-hidden="true" transition:persist="cursor-dot"></div>
+  <canvas class="portal" aria-hidden="true" transition:persist="portal"></canvas>
+  <div class="portal-ui notranslate" translate="no" aria-hidden="true" transition:persist="portal-ui"><span class="pu-halo"></span><span class="pu-ring"></span><span class="pu-ring two"></span><img src="/media/brand/mark-128.png" alt="" width="54" height="64" /><p class="pu-route mono"></p><i class="pu-bar"><b></b></i></div>
+  <nav class="dial" aria-label="Page sections" hidden transition:persist="dial">
+    <div class="d-menu"></div>
+    <span class="d-label mono"></span>
+    <div class="d-ring">
+      <span class="d-glow"></span>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="dialg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dcae"/><stop offset=".35" stop-color="#ffad5c"/><stop offset=".6" stop-color="#ff6a3d"/><stop offset=".85" stop-color="#b26bff"/><stop offset="1" stop-color="#5fe6de"/></linearGradient></defs>
+        <circle class="d-track" cx="50" cy="50" r="44"/>
+        <circle class="d-arc" cx="50" cy="50" r="44" stroke="url(#dialg)"/>
+        <g class="d-ticks"></g>
+      </svg>
+      <button class="d-core" type="button" aria-label="Next section"><span class="d-num mono">01</span><span class="d-of mono">/01</span><svg class="d-up" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </div>
+  </nav>
+  <div class="grain" aria-hidden="true" transition:persist="grain"></div>
+  <script>import '../scripts/ui.ts'; import '../scripts/motion.ts';</script>
+</body>
+</html>
+<style is:global>
+  .search { border: 0; padding: 0; width: min(720px, 94vw); border-radius: 26px; margin-top: 12vh; color: var(--ivory);
+    background: rgba(var(--bg-rgb), .92); backdrop-filter: blur(24px); box-shadow: 0 60px 140px rgba(0,0,0,.7), 0 0 0 1px rgba(var(--fg-rgb), .1); }
+  .search::backdrop { background: rgba(var(--bg-rgb), .6); backdrop-filter: blur(6px); }
+  .search[open] { animation: sxIn .5s var(--ease-out); }
+  @keyframes sxIn { from { opacity: 0; transform: translateY(-16px) scale(.97); filter: blur(6px); } }
+  .sx-in { padding: 10px; }
+  .sx-field { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--line); color: var(--mist); }
+  .sx-field input { flex: 1; border: 0; font: inherit; font-size: 1.15rem; padding: 14px 0; outline: none; color: var(--hi); background: none; }
+  .sx-field kbd { font-family: var(--mono); font-size: .68rem; border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; }
+  .sx-res { list-style: none; margin: 0; padding: 8px 0; max-height: 52vh; overflow-y: auto; }
+  .sx-res a { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; transition: background .2s; }
+  .sx-res a:hover, .sx-res a.on { background: rgba(var(--fg-rgb), .06); }
+  .sx-res a.on { box-shadow: inset 2px 0 0 var(--amber); }
+  .sx-res small { display: block; color: var(--mist); font-size: .84rem; }
+  .sx-res .k { font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: #000; background: var(--grad); padding: 4px 8px; border-radius: 6px; flex-shrink: 0; width: 88px; text-align: center; }
+  .sx-hint { font-size: .74rem; color: var(--dim); margin: 4px 14px 8px; }
+  .cookie { position: fixed; left: 16px; bottom: 16px; z-index: 900; max-width: 470px; background: rgba(var(--bg-rgb), .88); backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-lift); padding: 16px 18px; display: flex; gap: 14px; align-items: center; font-size: .88rem; color: var(--graphite); }
+  .cookie:not([hidden]) { animation: sxIn .6s var(--ease-out); }
+  .cookie p { margin: 0; }
+  .ck { border: 0; border-radius: 999px; padding: 10px 18px; background: #fff; color: #000; font-weight: 600; flex-shrink: 0; transition: background .3s; }
+  .ck:hover { background: var(--champagne); }
+  .ck-btns { display: flex; gap: 8px; flex-shrink: 0; }
+  .ck.ghost { background: none; color: var(--hi); box-shadow: inset 0 0 0 1px var(--line); }
+  .ck.ghost:hover { background: rgba(var(--fg-rgb), .08); }
+  @media (max-width: 520px) { .cookie { flex-direction: column; align-items: stretch; } .ck-btns .ck { flex: 1; } }
+  @media (max-width: 760px) { .cookie { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: none; z-index: 970; padding: 14px 14px 14px 16px; font-size: .84rem; } .ck { padding: 12px 22px; } }
+</style>

@@ -1,0 +1,59 @@
+# Pearl Tech Hub static site (Astro build). Folders /robotics/, /schools/, /verify/ and /chatbot/ are separate apps: left alone.
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+# leave the other apps exactly as they were
+RewriteRule ^(verify|chatbot|robotics|schools|\.well-known)(/|$) - [L]
+
+# bare domain -> www, http -> https
+RewriteCond %{HTTP_HOST} ^pearltechhub\.com$ [NC]
+RewriteRule ^(.*)$ https://www.pearltechhub.com/$1 [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# old WordPress addresses -> new pages
+RewriteRule ^about/?$ /company/ [R=301,L]
+RewriteRule ^services/?$ /solutions/ [R=301,L]
+RewriteRule ^projects-trainings/?$ /academy/projects-trainings/ [R=301,L]
+RewriteRule ^news/?$ /insights/ [R=301,L]
+RewriteRule ^privacy-policy/?$ /privacy/ [R=301,L]
+RewriteRule ^terms-and-conditions/?$ /terms/ [R=301,L]
+RewriteRule ^(how-ai-tools-are-transforming-the-way-developers-write-code|exploring-low-code-and-no-code-tools-for-faster-development|boosting-developer-productivity-with-automation-and-ai-tools|automating-repetitive-coding-tasks-with-ai-and-developer-productivity-tools|integrating-machine-learning-models-seamlessly-into-your-web-applications|designing-intuitive-user-interfaces-using-react-tailwind-and-ai-insights|how-generative-ai-revolutionizes-frontend-and-design-workflows|from-frontend-to-backend-understanding-full-stack-development-in-2025|ten-essential-vs-code-extensions-every-developer-should-be-using)/?$ /academy/ai-assisted-coding/ [R=301,L]
+RewriteRule ^exploring-edge-computing-bringing-cloud-power-closer/?$ /academy/cloud-architecture/ [R=301,L]
+RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-content|wp-includes|wp-json)(/|$) - [R=410,L]
+RewriteRule ^(category|tag|author|feed)(/|$) /insights/ [R=301,L]
+RewriteRule ^wp-sitemap.*\.xml$ /sitemap.xml [R=301,L]
+
+# add the trailing slash to page addresses
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !\.[a-z0-9]+$ [NC]
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # microphone=(self): Robotics Explorer (/robotics/) takes spoken questions
+  Header always set Permissions-Policy "camera=(), microphone=(self), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  <FilesMatch "\.(woff2|webp|png|jpg|mp4|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # hashed build files (name.AbCd1234.js) never change
+  <FilesMatch "\.[A-Za-z0-9_-]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/plain
+</IfModule>

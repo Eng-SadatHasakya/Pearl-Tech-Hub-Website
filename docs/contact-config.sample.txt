@@ -1,0 +1,10 @@
+Copy to api/.contact-config.php ON THE SERVER ONLY (never commit the real file):
+
+<?php return [
+  'secret'    => '<Turnstile secret for the "Pearl Tech Hub" widget>',
+  'hostnames' => ['www.pearltechhub.com', 'pearltechhub.com'],
+  'to'        => 'info@pearltechhub.com',
+  'from'      => 'noreply@pearltechhub.com',
+  'brevo_key' => '',
+  'store'     => '/home/<cpanel-user>/pth-enquiries',
+];

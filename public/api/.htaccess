@@ -1,0 +1,7 @@
+# Only contact.php may be requested; the config file never.
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(?!contact\.php$).*">
+  Require all denied
+</FilesMatch>

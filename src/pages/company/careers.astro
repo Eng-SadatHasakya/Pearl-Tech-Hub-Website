@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+const roles = [
+  { icon: 'cap', title: 'Trainers', text: 'Robotics, coding and AI trainers for schools; cloud, AI and cybersecurity trainers for the professional programmes.' },
+  { icon: 'code', title: 'Software developers', text: 'Full-stack developers who like shipping, testing and talking to the people who use what they build.' },
+  { icon: 'support', title: 'IT support specialists', text: 'Hardware, networks, Microsoft 365 and on-site support across Kampala.' },
+  { icon: 'megaphone', title: 'Digital marketers', text: 'Content creators, designers and campaign managers.' },
+  { icon: 'users', title: 'Internships', text: 'Students and fresh graduates in computing, engineering and education.' },
+];
+---
+<Base title="Careers" description="Work at Pearl Tech Hub: trainers, software developers, IT support specialists, digital marketers and interns in Kampala.">
+  <PageHero eyebrow="Careers" title="Build and teach the future of tech in Uganda." lead="Join a team of trainers, developers, IT specialists and innovators. We are always glad to hear from people who want to do real work and keep learning." img="/media/photo/team-field-2.webp" crumbs={[{ label: 'Company', href: '/company/' }, { label: 'Careers' }]} />
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Who we look for</p><h2 data-reveal>Teams we grow</h2><p class="lead" data-reveal>Openings are announced on this page and on our TikTok. You can send your CV at any time.</p></div></div>
+      <div class="grid g3" data-stagger="70">
+        {roles.map((r) => <div class="card"><span class="ic"><Icon name={r.icon} /></span><h3>{r.title}</h3><p>{r.text}</p></div>)}
+        <div class="card apply"><h3>How to apply</h3><p>Email your CV and a short note about what you have built or taught to <a href={`mailto:${site.email}?subject=Career%20application`}>{site.email}</a>, with the role in the subject line.</p><a class="btn" href={`mailto:${site.email}?subject=Career%20application`}>Send your CV <Icon name="mail" size={18} /></a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section grey">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Working here</p><h2 data-reveal>What you get</h2></div></div>
+      <ul class="checks two" data-stagger="50">
+        <li>Real projects in production from your first weeks</li>
+        <li>Training in AI, cloud and cybersecurity alongside our learners</li>
+        <li>Work in schools as well as the office</li>
+        <li>A team that reviews each other's work and helps</li>
+        <li>An office in Naguru, Kampala</li>
+        <li>A part in the Pearl Tech Foundation's free programmes</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .apply { background: var(--grad); border-color: transparent; }
+  .apply p, .apply p a { color: var(--black); }
+  .apply .btn { --bg: #050507; --fg: #fff; margin-top: auto; width: fit-content; }
+  .two { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+</style>

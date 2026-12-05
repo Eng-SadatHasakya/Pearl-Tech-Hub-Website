@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { posts } from '../../data/posts';
+import { site } from '../../data/site';
+const list = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const [first, ...rest] = list;
+const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Insights" description="News from Pearl Tech Hub's classrooms and projects, and practical tech advice from our engineers.">
+  <PageHero eyebrow="Insights" title="From our classrooms and our desks." lead="What we are building and teaching, and practical advice from our engineers." crumbs={[{ label: 'Insights' }]} />
+  <section class="section">
+    <div class="wrap">
+      <a class="feature" href={`/insights/${first.slug}/`} data-reveal>
+        <div class="fm"><img src={first.img} alt="" /></div>
+        <div class="fb"><small class="mono">{first.tag} · {fmt(first.date)}</small><h2>{first.title}</h2><p>{first.summary}</p><span class="more">Read the story <Icon name="arrow" size={16} class="arr" /></span></div>
+      </a>
+      <div class="grid g3 mt" data-stagger="80">
+        {rest.map((p) => (
+          <a class="tile" href={`/insights/${p.slug}/`}>
+            <div class="media"><img src={p.img} alt="" loading="lazy" /></div>
+            <div class="body"><small class="mono muted">{p.tag} · {fmt(p.date)}</small><h3>{p.title}</h3><p>{p.summary}</p><span class="more">Read <Icon name="arrow" size={16} class="arr" /></span></div>
+          </a>
+        ))}
+        <a class="tile tt" href={site.social.tiktok}>
+          <div class="body"><Icon name="tiktok" size={36} /><h3>More every week on TikTok</h3><p>Short lessons on AI, prompt engineering, Office shortcuts, data recovery and life at Pearl Tech Hub.</p><span class="more">@pearl_tech_hub <Icon name="arrow-up-right" size={16} /></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .feature { display: grid; grid-template-columns: 1.3fr 1fr; border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(160deg, rgba(var(--fg-rgb), .07), rgba(var(--fg-rgb), .015)); box-shadow: inset 0 0 0 1px var(--line); color: var(--hi); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .feature:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+  .fm { min-height: 380px; overflow: hidden; }
+  .fm img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .feature:hover .fm img { transform: scale(1.04); }
+  .fb { padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .fb small { color: var(--orange-hi); }
+  .fb h2 { color: var(--hi); }
+  .fb p { color: #b4b4bc; }
+  .fb .more { color: var(--orange-hi); }
+  .tt { background: var(--grad); color: #000; }
+  .tt h3 { color: #000; }
+  .tt p { color: var(--black) !important; }
+  .tt .more { color: var(--black); }
+  @media (max-width: 860px) { .feature { grid-template-columns: 1fr; } .fm { min-height: 240px; } }
+</style>

@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+import Team from '../../components/Team.astro';
+import Partners from '../../components/Partners.astro';
+
+const pillars = [
+  { icon: 'cap', title: 'Train', text: 'Pass on real skills: from a child\'s first Scratch game to a professional\'s first cloud deployment.' },
+  { icon: 'code', title: 'Build', text: 'Write the software, websites and AI systems organisations run on, and keep them running.' },
+  { icon: 'cloud', title: 'Equip', text: 'Set up the infrastructure underneath: labs, networks, cloud, security and support.' },
+];
+const values = [
+  ['Real over impressive', 'We show live systems and real classrooms, and we only publish numbers we can back up.'],
+  ['Finished means it works on Monday', 'A system is done when the person using it has no reason to call us.'],
+  ['People stay in charge', 'We use AI where it helps and keep people in control of the decisions that matter.'],
+  ['Your data is yours', 'Each client\'s data is kept apart, protected, and never sold or shared.'],
+  ['Teach what we do', 'Our trainers are working engineers; our classes come from our projects.'],
+  ['Made in Uganda, built to standard', 'Local rules, currency and curriculum, with the engineering standard of any global firm.'],
+];
+const timeline = [
+  ['2025', 'Pearl Tech Hub founded in Kampala to bridge the technology skills gap through training, software and IT services.'],
+  ['Late 2025', 'IT support, software development and training for individuals and organisations; our TikTok channel starts sharing tech tips.'],
+  ['Jan 2026', 'First AI bootcamp at Pearl Tech Hub: AI in everyday life, followed by a series of AI and machine learning lessons.'],
+  ['2026', 'Systems in production for facility management, health records and secure custody; websites for minerals, construction and export companies.'],
+  ['Oct 2026', 'Pearl Schools goes live at sms.pearltechhub.com. Robotics programmes at St Kizito High School and Kampala Quality; exhibition at St Kizito.'],
+  ['Nov 2026', 'The Pearl Tech Foundation website goes live, to bring AI, robotics and coding to remote schools. The Pearl Virtual Lab grows to robotics, AI, mathematics and chemistry.'],
+  ['Now', 'Seven professional programmes in AI, cloud and cybersecurity, and a new Pearl Tech Hub website.'],
+];
+---
+<Base title="About us" description="Pearl Tech Hub is a Ugandan technology company founded in 2025 in Naguru, Kampala. We train, build and equip: tech training, software, websites, AI, cloud and IT infrastructure.">
+  <PageHero eyebrow="About Pearl Tech Hub" title="We train, build and equip." lead={`Founded in ${site.founded} in Naguru, Kampala, Pearl Tech Hub brings together engineers and trainers to build the systems organisations run on and the skills people need to run them.`} img="/media/photo/team-office.webp" crumbs={[{ label: 'Company' }]} />
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow" data-reveal>Our story</p>
+        <h2 data-reveal>Bridging the technology skills gap, with work you can see.</h2>
+      </div>
+      <div class="prose" data-stagger="80">
+        <p>Pearl Tech Hub started with a simple idea: the best way to grow technology in Uganda is to build real systems and teach people while doing it. We train individuals in essential IT skills, provide reliable technical support to organisations, and deliver advanced work in programming, artificial intelligence and machine learning.</p>
+        <p>Today our software runs schools, a hospital, a secure vault and a facility management team. Our websites represent companies in minerals, construction, exports and education. Our trainers teach robotics and AI in schools across Kampala, and our professional programmes prepare graduates and working people for jobs in AI, cloud and cybersecurity.</p>
+        <p>Through the <a href={site.apps.foundation}>Pearl Tech Foundation</a>, paid programmes help fund free ones for remote schools with no computer lab.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section grey">
+    <div class="wrap">
+      <div class="grid g3" data-stagger="100">
+        {pillars.map((p) => <div class="card big"><span class="ic"><Icon name={p.icon} /></span><h3>{p.title}</h3><p>{p.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>Our journey</p><h2 data-reveal>From a training room in Naguru to systems in production</h2></div></div>
+      <ol class="tl" data-draw>
+        {timeline.map(([y, t], i) => <li data-reveal style={`--d:${i * 0.08}s`}><span class="y mono">{y}</span><p>{t}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Team />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>How we work</p><h2 data-reveal>What we hold ourselves to</h2></div></div>
+      <div class="grid g3" data-stagger="70">
+        {values.map(([t, d], i) => <div class="val"><span class="mono">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <Partners />
+
+  <section class="section grey">
+    <div class="wrap visit">
+      <div class="frame" data-mask><img src="/media/photo/trainer-desk.webp" alt="The Pearl Tech Hub office in Naguru" loading="lazy" /></div>
+      <div>
+        <p class="eyebrow" data-reveal>Visit us</p>
+        <h2 data-reveal>Plot 6, Naguru 3A Vale Road, Kampala</h2>
+        <p class="lead" data-reveal>{site.hours}. Come for a consultation, a class or to see our robots.</p>
+        <div class="btns" data-reveal><a class="btn dark" href={site.mapUrl}>Get directions <Icon name="pin" size={18} /></a><a class="btn ghost" href="/contact/">Contact us</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(28px, 5vw, 72px); }
+  .card.big h3 { font-size: 1.7rem; }
+  .tl { list-style: none; padding: 0 0 0 34px; margin: 0; position: relative; display: grid; gap: 28px; max-width: 900px; }
+  .tl::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--orange); transform: scaleY(0); transform-origin: top; transition: transform 2.2s var(--ease-out); }
+  .tl.drawn::before { transform: scaleY(1); }
+  .tl li { position: relative; display: grid; grid-template-columns: 110px 1fr; gap: 20px; }
+  .tl li::before { content: ''; position: absolute; left: -32px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--void); border: 3px solid var(--amber); box-shadow: 0 0 14px var(--amber); }
+  .tl .y { font-weight: 700; color: var(--orange-deep); padding-top: 2px; }
+  .tl p { margin: 0; font-size: 1.05rem; }
+  .team { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 260px; gap: 16px; }
+  .team figure { margin: 0; position: relative; border-radius: 18px; overflow: hidden; background: #1a1a1d; }
+  .team .lead-p { grid-row: span 2; grid-column: span 2; }
+  .team img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .team figure:hover img { transform: scale(1.05); }
+  .team figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 16px; background: linear-gradient(0deg, rgba(11,11,12,.92), transparent); display: grid; gap: 2px; }
+  .team figcaption b { color: var(--hi); }
+  .team figcaption span { color: #b4b4bc; font-size: .88rem; }
+  .team figcaption a { color: var(--orange-hi); font-size: .88rem; display: inline-flex; gap: 4px; align-items: center; }
+  .val { padding: 26px 0; border-top: 1px solid rgba(var(--fg-rgb), .25); }
+  .val span { color: var(--orange-deep); font-size: .8rem; }
+  .val h3 { margin-top: 10px; }
+  .val p { color: var(--steel); }
+  .visit { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .visit .frame { aspect-ratio: 4/3; }
+  @media (max-width: 900px) { .two, .visit { grid-template-columns: 1fr; } .team { grid-template-columns: 1fr 1fr; } .tl li { grid-template-columns: 1fr; gap: 4px; } }
+</style>

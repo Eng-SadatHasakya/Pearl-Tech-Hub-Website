@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+import { programmes } from '../../data/programmes';
+import { services } from '../../data/services';
+import { websitePlans, systemPlans } from '../../data/pricing';
+const planNames = Object.fromEntries([...websitePlans, ...systemPlans].map((p) => [p.id, p.name]).concat([['custom', 'Custom software']]));
+const topics = [
+  ['project', 'A software or website project'],
+  ['quote', 'A price quote for a package'],
+  ['enrol', 'Enrolling in a programme'],
+  ['schools', 'Programmes or a lab for my school'],
+  ['virtual-lab', 'Pearl Virtual Lab access'],
+  ['pearl-schools', 'Pearl Schools (school management)'],
+  ['verify', 'Pearl Verify'],
+  ['support', 'IT support, networks or CCTV'],
+  ['partnership', 'Partnership or sponsorship'],
+  ['other', 'Something else'],
+];
+---
+<Base title="Contact" description="Contact Pearl Tech Hub: +256 775 064 854, info@pearltechhub.com, Plot 6 Naguru 3A Vale Road, Kampala. Projects, enrolment, schools, support.">
+  <PageHero eyebrow="Contact" title="Tell us what you need." lead="A system to build, a team to train, a school to equip or a computer that will not start. We reply within one working day." img="/media/photo/trainer-desk-2.webp" crumbs={[{ label: 'Contact' }]} />
+
+  <section class="section">
+    <div class="wrap layout">
+      <form class="form" id="contact-form" action="/api/contact.php" method="post" novalidate data-reveal>
+        <h2>Send a message</h2>
+        <div class="row2">
+          <div class="field"><label for="f-topic">What is it about?</label>
+            <select id="f-topic" name="topic" required>{topics.map(([v, l]) => <option value={v}>{l}</option>)}</select>
+          </div>
+          <div class="field" id="prog-field" hidden><label for="f-programme">Programme</label>
+            <select id="f-programme" name="programme"><option value="">Not sure yet</option>{programmes.map((p) => <option value={p.slug}>{p.title}</option>)}</select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="120" /></div>
+          <div class="field"><label for="f-org">Organisation or school <span class="muted">(optional)</span></label><input id="f-org" name="organisation" autocomplete="organization" maxlength="160" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" /></div>
+          <div class="field"><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+256 …" /></div>
+        </div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required maxlength="5000" placeholder="What should it do, who is it for, and by when?"></textarea></div>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+        <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-action="contact" data-theme="light"></div>
+        <div class="send">
+          <button class="btn" type="submit">Send message <Icon name="arrow" size={18} class="arr" /></button>
+          <p class="small muted">Protected by Cloudflare Turnstile. See our <a href="/privacy/">privacy policy</a>.</p>
+        </div>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="ways" data-stagger="80">
+        <a class="way" href={site.whatsapp}><span class="ic"><Icon name="whatsapp" /></span><span><b>WhatsApp</b><small>{site.phones[0].label}</small></span></a>
+        <div class="way"><span class="ic"><Icon name="phone" /></span><span><b>Call</b><small>{site.phones.map((p, i) => <>{i > 0 && <br />}<a href={`tel:${p.tel}`}>{p.label}</a></>)}</small></span></div>
+        <a class="way" href={`mailto:${site.email}`}><span class="ic"><Icon name="mail" /></span><span><b>Email</b><small>{site.email}</small></span></a>
+        <a class="way" href={site.mapUrl}><span class="ic"><Icon name="pin" /></span><span><b>Visit</b><small>{site.address}</small></span></a>
+        <div class="way"><span class="ic"><Icon name="clock" /></span><span><b>Hours</b><small>{site.hours}</small></span></div>
+        <div class="map">
+          <iframe title="Map: Naguru, Kampala" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Naguru+Vale+Road,+Kampala&z=15&output=embed"></iframe>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+<script type="application/json" id="plan-names" set:html={JSON.stringify(planNames)} />
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  function setup() {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    if (!form || form.dataset.wired) return;
+    form.dataset.wired = '1';
+    const q = new URLSearchParams(location.search);
+    const topic = form.querySelector<HTMLSelectElement>('#f-topic')!;
+    const prog = form.querySelector<HTMLSelectElement>('#f-programme')!;
+    const pf = form.querySelector<HTMLElement>('#prog-field')!;
+    if (q.get('topic') && [...topic.options].some((o) => o.value === q.get('topic'))) topic.value = q.get('topic')!;
+    else if (q.get('topic')) topic.value = 'project';
+    if (q.get('programme')) prog.value = q.get('programme')!;
+    const plans = JSON.parse(document.getElementById('plan-names')?.textContent || '{}');
+    const plan = q.get('plan');
+    const msgBox = form.querySelector<HTMLTextAreaElement>('#f-msg')!;
+    if (plan && plans[plan] && !msgBox.value) msgBox.value = plan === 'custom'
+      ? ['Custom software: what it must do, who will use it, and by when:', ''].join('\n')
+      : [`I am interested in: ${plans[plan]}.`, 'Organisation / what we do:', 'When we would like to start:', ''].join('\n');
+    const sync = () => { pf.hidden = topic.value !== 'enrol'; };
+    topic.addEventListener('change', sync); sync();
+    // re-render Turnstile after a view-transition navigation
+    const w = window as unknown as { turnstile?: { render: (el: Element) => void } };
+    const box = form.querySelector('.cf-turnstile');
+    if (w.turnstile && box && !box.children.length) w.turnstile.render(box);
+
+    const msg = form.querySelector<HTMLElement>('.msg')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.className = 'msg';
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = true; msg.textContent = 'Sending…';
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) { form.reset(); sync(); msg.textContent = 'Thank you. Your message has reached us and we will reply within one working day.'; msg.classList.add('ok'); }
+        else { msg.textContent = j.errors?.[0]?.message || 'Something went wrong. Please WhatsApp or email us instead.'; msg.classList.add('err'); }
+      } catch { msg.textContent = 'Could not send. Check your connection, or WhatsApp us on +256 775 064 854.'; msg.classList.add('err'); }
+      btn.disabled = false;
+      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+    });
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>
+<style>
+  .layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .form { display: grid; gap: 18px; background: linear-gradient(180deg, rgba(var(--fg-rgb), .05), rgba(var(--fg-rgb), .015)); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 40px); box-shadow: var(--shadow); }
+  .form h2 { font-size: 1.7rem; margin: 0; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .row2 > *, .layout > * { min-width: 0; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .send { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .send p { margin: 0; }
+  .msg { margin: 0; font-weight: 600; min-height: 1.4em; }
+  .msg.ok { color: var(--ok); }
+  .msg.err { color: #c0262d; }
+  .ways { display: grid; gap: 12px; min-width: 0; }
+  .form { min-width: 0; }
+  .way { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; background: var(--grey); transition: background .25s, transform .35s var(--ease); }
+  a.way:hover { background: var(--orange-wash); transform: translateX(4px); }
+  .way .ic { margin: 0; width: 44px; height: 44px; flex-shrink: 0; }
+  .way b { display: block; }
+  .way small { color: var(--steel); font-size: .92rem; }
+  .way small a:hover { color: var(--orange-deep); }
+  .map { border-radius: 16px; overflow: hidden; height: 260px; background: var(--grey); }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: invert(.9) hue-rotate(180deg) grayscale(.5) contrast(.9); }
+  @media (max-width: 900px) { .layout, .row2 { grid-template-columns: 1fr; } }
+</style>

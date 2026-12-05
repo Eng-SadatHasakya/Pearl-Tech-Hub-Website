@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+const clarity = import.meta.env.PUBLIC_CLARITY_ID;
+---
+<Base title="Privacy policy" description="How Pearl Tech Hub collects, uses and protects information on pearltechhub.com, under Uganda's Data Protection and Privacy Act, 2019.">
+  <PageHero eyebrow="Legal" title="Privacy policy" lead="Last updated 5 December 2026." crumbs={[{ label: 'Privacy' }]} />
+  <section class="section"><div class="wrap"><div class="prose">
+    <p>This policy covers the Pearl Tech Hub website, www.pearltechhub.com, including the contact and enrolment form and the Robotics Explorer. Pearl Schools has its own notice at <a href="https://www.pearltechhub.com/schools/privacy.html">pearltechhub.com/schools/privacy.html</a>.</p>
+    <h2>Who we are</h2>
+    <p>Pearl Tech Hub, Plot 6 Naguru 3A Vale Road, Naguru, Kampala, Uganda. Email <a href="mailto:info@pearltechhub.com">info@pearltechhub.com</a>, phone +256 775 064 854 or +256 766 692 958. We decide how the information collected on this website is used.</p>
+    <h2>What we collect and why</h2>
+    <table>
+      <thead><tr><th>Where</th><th>What we collect</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Contact and enrolment form</td><td>Your name, email, phone number, organisation, the topic or programme you choose, and your message</td><td>To reply to you and deal with your enquiry or enrolment</td></tr>
+        <tr><td>Robotics Explorer</td><td>The questions you type or speak (up to 300 characters each) and, if you give one, your first name</td><td>To let the on-screen guide answer you. We do not keep your questions (see below)</td></tr>
+        <tr><td>Your browser's storage</td><td>Whether you closed the announcement bar or the cookie note</td><td>So we do not show them again. This stays on your device</td></tr>
+        <tr><td>Hosting records</td><td>Your IP address, browser type, pages requested and the time</td><td>To keep the site secure and working</td></tr>
+      </tbody>
+    </table>
+    <h2>Robotics Explorer and the AI guide</h2>
+    <p>When you ask the guide a question, our server passes the recent messages and your optional first name to Google's Gemini service to write the reply. We do not store the conversation. To limit misuse we keep a scrambled (hashed) version of your network address with the times of your requests for up to two days. If you choose to speak, your browser's own speech recognition turns your voice into text; depending on your browser, that audio may be processed by the browser's provider. We never receive or store your audio. Please do not enter personal details into the guide.</p>
+    <h2 id="cookies">Cookies and content from other providers</h2>
+    {clarity && <p><b>Visitor statistics (only if you accept).</b> If you choose "Accept" in the cookie note, we use Microsoft Clarity to understand how visitors use the site: which pages they open, where they click and scroll, and short replays of visits with form fields masked. Microsoft sets cookies for this and processes the data on our behalf. If you choose "Only necessary", Clarity is not loaded at all. You can change your choice at any time with "Cookies" at the bottom of every page.</p>}
+    <p>{clarity ? 'We do not use advertising cookies.' : 'We do not use advertising or analytics cookies.'} The fonts are served from our own site. Some pages load content from other providers: Google Maps on the Contact page, and Cloudflare Turnstile on our form, which tells people from automated spam by processing technical signals from your browser and may set a cookie. Product and work pages check whether our live systems are online by sending a simple request from your browser to those systems; no personal information is sent. Links to TikTok, YouTube and WhatsApp take you to those services, which have their own policies.</p>
+    <h2>Translation</h2>
+    <p>The site is written in English. If you choose another language (Chinese, Korean, Japanese, Arabic or French), your browser loads Google's translation service, which receives the page text to translate it and may set its own cookies; your choice is remembered on your device. Nothing is sent to Google while you use the site in English.</p>
+    <h2>Who we share information with</h2>
+    <p>We do not sell your information. We use service providers to run the site: our web hosting company, the email service that delivers form messages, Google (Gemini, Maps and, if you choose another language, Translate), Cloudflare{clarity ? ' and Microsoft (Clarity, only if you accept)' : ''}. They may only use the information to provide their service to us. We may also disclose information where the law requires it. Some of these providers are outside Uganda, so your information may be processed in other countries.</p>
+    <h2>How long we keep it</h2>
+    <p>Messages from the form are kept for as long as we need to deal with your enquiry or enrolment and keep a reasonable record of it, then deleted. Rate-limit records for the AI guide are deleted within two days. Hosting records are kept by the hosting provider under its own schedule. You can ask us to delete your information sooner.</p>
+    <h2>Security</h2>
+    <p>The site is served over HTTPS. Form messages are stored outside the public part of the website and only Pearl Tech Hub staff can read them. No method of transmission over the internet is completely secure, but we take reasonable steps to protect your information.</p>
+    <h2>Your rights</h2>
+    <p>Under Uganda's Data Protection and Privacy Act, 2019 you can ask to see the information we hold about you, correct it, have it deleted, object to how we use it, and withdraw consent you have given. Email <a href="mailto:info@pearltechhub.com">info@pearltechhub.com</a> and we will respond within a reasonable time. You may also complain to the Personal Data Protection Office in Uganda.</p>
+    <h2 id="children">Children and their personal data</h2>
+    <p>Many of our programmes are for children, so we take extra care. Under section 8 of Uganda's Data Protection and Privacy Act, 2019, we only collect or process a child's personal data (anyone under 18) with the consent of a parent or guardian, or where the law allows it.</p>
+    <ul>
+      <li><b>This website</b> is written for parents, schools and adults. Children should ask a parent or teacher before using the contact form. If we learn that a child has sent us personal details without a parent's consent, we delete them.</li>
+      <li><b>Enrolment</b> of a child in a programme is arranged with a parent, guardian or school, who gives us only what is needed: the child's name, age or class, and a contact for the parent or school.</li>
+      <li><b>Photos and videos</b> of learners in our classes are only published with the consent of the parent, guardian or school, and never with a child's full name and school together. Ask us and we will remove one.</li>
+      <li><b>Pearl Virtual Lab</b> keeps learner profiles (a first name, an animal and a colour) and progress in the browser on the learner's own computer; they are not sent to us.</li>
+      <li><b>Pearl Schools</b> holds learner records for the schools that use it. The school decides what is recorded and who sees it, and parents can ask the school to see or correct their child's record. See the <a href="https://www.pearltechhub.com/schools/privacy.html">Pearl Schools privacy notice</a>.</li>
+      <li>We never sell children's data, never show children advertising, and never use their data to build marketing profiles.</li>
+    </ul>
+    <p>A parent or guardian can ask to see, correct or delete their child's information at any time: email <a href="mailto:info@pearltechhub.com">info@pearltechhub.com</a>.</p>
+    <h2>Changes to this policy</h2>
+    <p>If we change this policy we will update the date at the top of this page.</p>
+  </div></div></section>
+</Base>
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: 1em 0 1.5em; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--grey); font-weight: 600; }
+</style>

@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { services, type Service } from '../../data/services';
+import PriceCards from '../../components/PriceCards.astro';
+import { websitePlans, systemPlans } from '../../data/pricing';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const others = services.filter((o) => o.slug !== s.slug);
+// one landing page per service, titled the way people search: "<service> in <area>"
+const where = 'Kampala, Uganda';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Service', name: `${s.name} in ${where}`, serviceType: s.name, description: s.short,
+  url: `${site.url}/services/${s.slug}/`, provider: { '@id': `${site.url}/#org` },
+  areaServed: [{ '@type': 'City', name: 'Kampala' }, { '@type': 'Country', name: 'Uganda' }],
+};
+---
+<Base title={`${s.name} in ${where}`} description={`${s.short} Pearl Tech Hub, Naguru, Kampala: serving clients across Uganda.`} image={s.img} schema={schema}>
+  <PageHero eyebrow={`Service · ${where}`} title={s.name} lead={s.short} img={s.img} crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: s.name }]}>
+    <div class="btns" style="margin-top:28px" data-reveal>
+      <a class="btn" href={`/contact/?topic=${s.slug}`}>Talk to an engineer <Icon name="arrow" size={18} class="arr" /></a>
+      <a class="btn ghost" href="/work/">See our work</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow" data-reveal>How we work</p>
+        <h2 data-reveal>{s.name} at Pearl Tech Hub</h2>
+      </div>
+      <div class="prose" data-stagger="80">{s.intro.map((t) => <p>{t}</p>)}</div>
+    </div>
+  </section>
+
+  <section class="section grey">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow" data-reveal>What we offer</p><h2 data-reveal>Pick what you need</h2></div></div>
+      <div class="grid g3" data-stagger="60">
+        {s.offer.map((o) => <div class="card"><span class="ic"><Icon name="check" /></span><h3>{o.title}</h3><p>{o.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  {s.includes && (
+    <section class="section" id="launch">
+      <div class="wrap">
+        <div class="head"><div><p class="eyebrow" data-reveal>Included at launch</p><h2 data-reveal>Every website we launch is ready to be found</h2><p class="lead" data-reveal>Our own launch standard. We set these up with you, in your name, so you keep them.</p></div></div>
+        <div class="grid g3" data-stagger="60">
+          {s.includes.map((o, i) => <div class="card"><span class="ic mono">{String(i + 1).padStart(2, '0')}</span><h3>{o.title}</h3><p>{o.text}</p></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {(s.slug === 'websites' || s.slug === 'software-development') && (
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="head"><div><p class="eyebrow" data-reveal>Pricing</p><h2 data-reveal>{s.slug === 'websites' ? 'Website packages' : 'Systems and custom software'}</h2><p class="lead" data-reveal>Guide prices in Uganda shillings. {s.slug === 'websites' ? 'Hosting, add-ons and more on the pricing page.' : 'Custom software is quoted after a short call: use the form.'}</p></div><a class="btn ghost" href="/pricing/" data-reveal>Full pricing <Icon name="arrow" size={18} class="arr" /></a></div>
+        {s.slug === 'websites' ? <PriceCards plans={websitePlans} /> : <PriceCards plans={systemPlans.slice(0, 5)} withCustom cols={3} />}
+      </div>
+    </section>
+  )}
+
+  {s.process && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head"><div><p class="eyebrow" data-reveal>Process</p><h2 data-reveal>From first meeting to running system</h2></div></div>
+        <ol class="steps" data-draw>
+          {s.process.map((p, i) => <li data-reveal style={`--d:${i * 0.12}s`}><span class="dot mono">{i + 1}</span><p>{p}</p></li>)}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section class="section dark">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow" data-reveal>Proof</p>
+        <h2 data-reveal>Where we have done this</h2>
+        <ul class="proof" data-stagger="60">{s.proof.map((p) => <li><a href={p.href}>{p.label} <Icon name="arrow" size={16} /></a></li>)}</ul>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal>Tools we use</p>
+        <ul class="chips" data-stagger="40">{s.stack.map((t) => <li>{t}</li>)}</ul>
+        <div class="btns mt"><a class="btn" href={`/contact/?topic=${s.slug}`}>Start a conversation <Icon name="arrow" size={18} class="arr" /></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Other services</p>
+      <div class="grid g3" data-stagger="60">
+        {others.map((o) => <a class="card" href={`/services/${o.slug}/`}><span class="ic"><Icon name={o.icon} /></span><h3>{o.name}</h3><p>{o.short}</p><span class="more">Learn more <Icon name="arrow" size={16} class="arr" /></span></a>)}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 5vw, 72px); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; }
+  .steps::before { content: ''; position: absolute; left: 22px; right: 22px; top: 22px; height: 1px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease-out); }
+  .steps.drawn::before { transform: scaleX(1); }
+  .steps li { position: relative; }
+  .steps .dot { width: 46px; height: 46px; border-radius: 50%; background: var(--black); color: var(--orange-hi); display: grid; place-items: center; font-weight: 700; margin-bottom: 16px; position: relative; z-index: 1; border: 4px solid var(--void); box-shadow: 0 0 0 1px rgba(var(--fg-rgb), .15); }
+  .steps p { font-weight: 500; }
+  .proof { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .proof a { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; font-weight: 600; color: var(--hi); }
+  .proof a:hover { color: var(--orange-hi); }
+  .proof a :global(svg) { transition: transform .3s var(--ease); }
+  .proof a:hover :global(svg) { transform: translateX(6px); }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr; } .steps::before { display: none; } }
+</style>

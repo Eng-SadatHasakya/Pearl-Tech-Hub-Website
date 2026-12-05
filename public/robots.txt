@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# form endpoint and the staff portal are not pages
+Disallow: /api/
+Disallow: /verify/
+
+Sitemap: https://www.pearltechhub.com/sitemap.xml

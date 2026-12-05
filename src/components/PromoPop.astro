@@ -1,0 +1,69 @@
+---
+// Pop-up promotion card (upcoming trainings, offers, news). Content comes from src/data/promos.ts
+// (placement 'pop'); ui.ts popups() decides when to show one and fills this card in.
+import Icon from './Icon.astro';
+import { live } from '../data/promos';
+const pops = live('pop').map(({ id, badge, title, text, cta, href, img, start, end, date }) => ({ id, badge, title, text, cta, href, img, start, end, date }));
+---
+{pops.length > 0 && (
+  <>
+    <aside class="pop" role="complementary" aria-label="Pearl Tech Hub news" hidden data-pop transition:persist="pop">
+      <button class="pp-x" type="button" aria-label="Close" data-pop-close><Icon name="close" size={15} /></button>
+      <div class="pp-img"><img src="" alt="" width="360" height="160" /><span class="pp-badge"></span></div>
+      <div class="pp-body">
+        <p class="pp-when mono"></p>
+        <p class="pp-title"></p>
+        <p class="pp-text"></p>
+        <div class="pp-row">
+          <a class="pp-cta" href="/"><span></span><Icon name="arrow" size={15} /></a>
+          <button class="pp-snooze" type="button" data-pop-snooze>Not today</button>
+        </div>
+      </div>
+      <i class="pp-time" aria-hidden="true"></i>
+    </aside>
+    <script type="application/json" id="pop-data" set:html={JSON.stringify(pops)} />
+  </>
+)}
+<style>
+  .pop { position: fixed; left: 20px; bottom: 20px; z-index: 960; width: 360px; border-radius: 24px; overflow: hidden; isolation: isolate;
+    background: rgb(var(--bg-rgb));
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.7), inset 0 0 0 1px rgba(var(--fg-rgb), .1);
+    opacity: 0; transform: translateY(30px) scale(.96); transition: opacity .45s, transform .6s var(--ease-out); }
+  .pop::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--grad); opacity: .6; pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .pop:global(.show) { opacity: 1; transform: none; }
+  .pp-x { position: absolute; right: 10px; top: 10px; z-index: 2; width: 32px; height: 32px; border-radius: 50%; border: 0; display: grid; place-items: center; color: #fff; background: rgba(0,0,0,.45); backdrop-filter: blur(8px); cursor: pointer; transition: background .2s, transform .3s; }
+  .pp-x:hover { background: rgba(0,0,0,.7); transform: rotate(90deg); }
+  .pp-img { position: relative; height: 150px; overflow: hidden; }
+  .pp-img img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; transform: scale(1.08); transition: transform 6s ease-out; }
+  .pop:global(.show) .pp-img img { transform: scale(1); }
+  .pp-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(var(--bg-rgb), .9), transparent 60%); }
+  .pp-badge { position: absolute; left: 16px; bottom: 12px; z-index: 1; font-family: var(--mono); font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--grad); color: #000; }
+  .pp-body { padding: 14px 18px 18px; }
+  .pp-when { margin: 0 0 6px; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
+  .pp-title { margin: 0 0 6px; font-family: var(--display); font-size: 1.05rem; line-height: 1.25; color: var(--hi); }
+  .pp-text { margin: 0 0 14px; font-size: .86rem; line-height: 1.5; color: var(--mist); }
+  .pp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pp-cta { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--hi); color: rgb(var(--bg-rgb)); font-weight: 600; font-size: .86rem; transition: transform .3s var(--ease-out), box-shadow .3s; }
+  .pp-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(255,140,60,.7); }
+  .pp-snooze { white-space: nowrap; background: none; border: 0; padding: 6px; color: var(--dim); font-size: .8rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .pp-snooze:hover { color: var(--hi); }
+  .pp-time { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--grad); transform-origin: left; transform: scaleX(0); }
+  .pop:global(.show) .pp-time { animation: ppTime 16s linear forwards; }
+  .pop:hover .pp-time { animation-play-state: paused; }
+  @keyframes ppTime { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  @media (max-width: 640px) {
+    .pop { left: 10px; right: 10px; bottom: 10px; width: auto; display: grid; grid-template-columns: 96px 1fr; border-radius: 20px; }
+    .pp-img { height: auto; min-height: 100%; }
+    .pp-img::after { background: linear-gradient(90deg, transparent 50%, rgba(var(--bg-rgb), .6)); }
+    .pp-badge { display: none; }
+    .pp-body { padding: 12px 40px 12px 14px; }
+    .pp-title { font-size: .86rem; }
+    .pp-when { font-size: .62rem; margin-bottom: 4px; }
+    .pp-text { font-size: .78rem; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .pp-cta { padding: 7px 12px; font-size: .74rem; }
+    .pp-snooze { font-size: .72rem; padding: 4px; }
+    .pp-x { right: 6px; top: 6px; width: 28px; height: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pop, .pp-img img { transition: opacity .2s; transform: none; } }
+</style>

@@ -1,0 +1,34 @@
+---
+interface Props { eyebrow?: string; title: string; lead?: string; img?: string; clip?: string; crumbs?: { label: string; href?: string }[]; ghost?: string; }
+const { eyebrow, title, lead, img, clip, crumbs = [], ghost } = Astro.props;
+// Last word of the title in serif italic gradient, the luxury accent
+const words = title.trim().split(' ');
+const last = words.pop();
+const ghostWord = (ghost ?? crumbs[0]?.label ?? eyebrow ?? '').split(/[·:]/)[0].trim().toUpperCase();
+---
+<section class="phero">
+  {(img || clip) && (
+    <div class="bg" aria-hidden="true">
+      {clip ? <video src={clip} poster={img} muted loop playsinline data-autoplay preload="metadata" data-parallax="0.25"></video> : <img src={img} alt="" data-parallax="0.25" />}
+    </div>
+  )}
+  <div class="grid-lines" aria-hidden="true"></div>
+  {ghostWord && <div class="ghost outline" aria-hidden="true" data-parallax="0.5">{ghostWord}</div>}
+  <div class="wrap" data-hero-out>
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb" data-reveal>
+        <a href="/">Home</a>
+        {crumbs.map((c) => <><span>/</span>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>)}
+      </nav>
+    )}
+    {eyebrow && <p class="eyebrow" data-reveal style="--d:.1s">{eyebrow}</p>}
+    <h1 data-chars style="opacity:0" class:list={[{ long: title.length > 34, xlong: title.length > 60 }]}>{words.join(' ')} <em>{last}</em></h1>
+    {lead && <p class="lead" data-reveal style="--d:.45s">{lead}</p>}
+    <div data-reveal style="--d:.6s"><slot /></div>
+  </div>
+</section>
+<style>
+  h1.long { font-size: clamp(2rem, 4.6vw, 4.2rem); max-width: 20ch; }
+  h1.xlong { font-size: clamp(1.8rem, 3.6vw, 3.3rem); max-width: 24ch; }
+  .ghost { position: absolute; right: -2vw; bottom: 4%; font-size: clamp(6rem, 22vw, 22rem); z-index: 0; pointer-events: none; opacity: .9; }
+</style>

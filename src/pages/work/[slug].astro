@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { cases, type Case } from '../../data/work';
+
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Case };
+const more = cases.filter((o) => o.slug !== c.slug && o.kind === c.kind).slice(0, 3);
+const kindLabel = { system: 'System', website: 'Website', training: 'Training' }[c.kind];
+---
+<Base title={`${c.client}: ${kindLabel.toLowerCase()} case`} description={c.short} image={c.img}>
+  <PageHero eyebrow={`${kindLabel} · ${c.sector}`} title={c.title} lead={c.short} crumbs={[{ label: 'Work', href: '/work/' }, { label: c.client }]}>
+    <div class="btns" style="margin-top:28px" data-reveal>
+      {c.url && <a class="btn" href={c.url}>Open {c.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <Icon name="external" size={16} /></a>}
+      <a class="btn ghost" href="/contact/?topic=project">Start a similar project</a>
+    </div>
+    {c.ping && <p class="status" style="margin-top:16px;color:#b4b4bc" data-ping={c.ping}><i></i><span class="st">Checking…</span></p>}
+  </PageHero>
+
+  <section class="section shot">
+    <div class="wrap">
+      {c.kind === 'training'
+        ? <div class="frame tall" data-reveal="zoom"><img src={c.img} alt={c.title} /></div>
+        : <div class="browser" data-reveal="zoom" data-tilt="2"><div class="bar"><i></i><i></i><i></i><span>{(c.url || '').replace(/^https?:\/\//, '')}</span></div><img src={c.img} alt={`${c.client} screen`} /></div>}
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap cols">
+      <div><p class="eyebrow" data-reveal>Client</p><h3 data-reveal>{c.client}</h3><p class="muted" data-reveal>{c.sector}</p><ul class="chips" data-stagger="40">{c.tags.map((t) => <li>{t}</li>)}</ul></div>
+      <div class="prose">
+        <h2 data-reveal>The challenge</h2>
+        <p data-reveal>{c.challenge}</p>
+        <h2 data-reveal>What we built</h2>
+        <ul class="checks" data-stagger="60">{c.built.map((b) => <li>{b}</li>)}</ul>
+        <h2 data-reveal>Where it stands</h2>
+        <p data-reveal>{c.result}</p>
+      </div>
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="section grey">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>More work</p>
+        <div class="grid g3" data-stagger="80">
+          {more.map((o) => <a class="tile" href={`/work/${o.slug}/`}><div class="media"><img src={o.img} alt="" loading="lazy" style="object-position:top" /></div><div class="body"><h3>{o.client}</h3><p>{o.short}</p><span class="more">Read the case <Icon name="arrow" size={16} class="arr" /></span></div></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .shot { padding-top: 0; margin-top: -40px; position: relative; z-index: 2; }
+  .shot .browser img { width: 100%; max-height: 640px; object-fit: cover; object-position: top; }
+  .frame.tall { max-width: 720px; margin: 0 auto; aspect-ratio: 4 / 5; }
+  .cols { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(28px, 5vw, 72px); }
+  .cols .chips { margin-top: 14px; }
+  .prose h2:first-child { margin-top: 0; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } .shot { margin-top: 0; padding-top: 28px; } }
+</style>

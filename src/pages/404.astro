@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found" description="This page does not exist on pearltechhub.com." noindex>
+  <section class="nf">
+    <div class="grid-lines" aria-hidden="true"></div>
+    <div class="wrap">
+      <pre class="mono" aria-hidden="true">$ GET {Astro.url.pathname}
+<span>404</span> · route not found</pre>
+      <h1>This page has moved or never existed.</h1>
+      <p class="lead">The old website's pages have new addresses. Search, or start from one of these.</p>
+      <div class="btns">
+        <button class="btn" type="button" data-open-search><Icon name="search" size={18} /> Search the site</button>
+        <a class="btn ghost" href="/">Home</a><a class="btn ghost" href="/academy/">Academy</a><a class="btn ghost" href="/solutions/">Solutions</a><a class="btn ghost" href="/contact/">Contact</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { color: var(--hi); padding: clamp(180px, 20vw, 260px) 0 clamp(80px, 12vw, 160px); position: relative; overflow: hidden; }
+  .nf .wrap { position: relative; }
+  .nf pre { color: #8b8b94; margin: 0 0 24px; font-size: .95rem; }
+  .nf pre span { color: var(--orange); font-weight: 700; }
+  .nf h1 { color: var(--hi); max-width: 18ch; }
+  .nf .lead { color: #b9b9c0; }
+  
+</style>

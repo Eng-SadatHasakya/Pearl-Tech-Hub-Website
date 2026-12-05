@@ -1,0 +1,122 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { products } from '../data/products';
+import { services } from '../data/services';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <section class="cta wrap">
+    <p class="eyebrow">Next</p>
+    <h2 class="big">Let's build something <em>extraordinary.</em></h2>
+    <div class="cta-row">
+      <p class="lead">A system, a website, an interactive experience, a team to train or a school to equip. Tell us what it must do.</p>
+      <div class="btns">
+        <a class="btn" href="/contact/" data-magnetic="0.4">Start a project <Icon name="arrow" size={18} class="arr" /></a>
+        <a class="btn ghost" href={site.whatsapp}><Icon name="whatsapp" size={18} /> WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap cols">
+    <div class="brand">
+      <a href="/" class="flogo notranslate" translate="no" aria-label="Pearl Tech Hub home">
+        <img class="on-dark" src="/media/brand/logo-full-dark.png" alt="Pearl Tech Hub" width="260" height="388" loading="lazy" />
+        <img class="on-light" src="/media/brand/logo-full-light.png" alt="Pearl Tech Hub" width="261" height="389" loading="lazy" />
+      </a>
+      <ul class="contact">
+        <li><a href={site.mapUrl}>{site.address}</a></li>
+        <li>{site.phones.map((p, i) => <>{i > 0 && <br />}<a href={`tel:${p.tel}`}>{p.label}</a></>)}</li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li class="muted">{site.hours}</li>
+      </ul>
+      <div class="social">
+        <a href={site.social.tiktok} aria-label="TikTok"><Icon name="tiktok" size={18} /></a>
+        <a href={site.social.youtube} aria-label="YouTube"><Icon name="youtube" size={18} /></a>
+        <a href={site.whatsapp} aria-label="WhatsApp"><Icon name="whatsapp" size={18} /></a>
+      </div>
+      {Object.values(site.reviews).some(Boolean) && (
+        <p class="rv">Worked with us? <span>Leave a review on {Object.entries(site.reviews).filter(([, u]) => u).map(([k, u], n, a) => <>{n > 0 && (n === a.length - 1 ? ' or ' : ', ')}<a href={u} rel="noopener">{({ google: 'Google', facebook: 'Facebook', trustpilot: 'Trustpilot' } as Record<string, string>)[k] || k}</a></>)}</span></p>
+      )}
+    </div>
+    <div>
+      <p class="h">Products</p>
+      <ul>{products.map((p) => <li><a href={`/solutions/${p.slug}/`}>{p.name}</a></li>)}</ul>
+      <p class="h sp">Academy</p>
+      <ul>
+        <li><a href="/academy/#professional">Professional programmes</a></li>
+        <li><a href="/academy/#young">Children's programmes</a></li>
+        <li><a href="/academy/for-schools/">For schools</a></li>
+        <li><a href="/learn/">Learn online</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="h">Services</p>
+      <ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <p class="h">Company</p>
+      <ul>
+        <li><a href="/company/">About us</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/work/">Our work</a></li>
+        <li><a href="/company/careers/">Careers</a></li>
+        <li><a href="/insights/">Insights</a></li>
+        <li><a href={site.apps.foundation}>Pearl Tech Foundation</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <p class="h sp">Sign in</p>
+      <ul>
+        <li><a href={site.apps.schools}>Pearl Schools</a></li>
+        <li><a href={site.apps.staff}>Staff portal</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mark notranslate" translate="no" aria-hidden="true"><span data-grow>PEARL<i>.</i>TECH</span></div>
+
+  <div class="wrap base">
+    <p>© {year} Pearl Tech Hub · Kampala, Uganda</p>
+    <p class="links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" data-cookie-open>Cookies</button><a href="/sitemap/">Site map</a></p>
+    <p><a href="#top" class="mono up">Back to top ↑</a></p>
+  </div>
+</footer>
+<style>
+  .ftr { position: relative; color: var(--mist); font-size: .94rem; overflow: hidden; background: linear-gradient(180deg, transparent, rgba(var(--bg-rgb), .92) 30%); }
+  .cta { padding-top: clamp(110px, 14vw, 200px); padding-bottom: clamp(70px, 9vw, 120px); }
+  .big { font-size: clamp(2.6rem, 8vw, 8.2rem); line-height: .98; max-width: 14ch; margin-bottom: .4em; }
+  .cta-row { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
+  .cta-row .lead { margin: 0; max-width: 46ch; }
+  .cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-top: 56px; padding-bottom: 40px; border-top: 1px solid var(--line); }
+  /* full stacked logo, larger for presence; white-ink version on dark, dark-ink version on light */
+  .flogo { display: inline-grid; position: relative; isolation: isolate; margin-bottom: 14px; }
+  .flogo::before { content: ''; position: absolute; inset: 6% 0 40%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,140,40,.28), transparent); filter: blur(18px); transition: opacity .6s; }
+  .flogo img { grid-area: 1 / 1; width: clamp(120px, 11vw, 150px); height: auto; transition: transform .8s var(--ease-out); }
+  .flogo:hover img { transform: translateY(-4px) scale(1.03); }
+  .flogo .on-light { display: none; }
+  :global(html[data-theme='light']) .flogo .on-light { display: block; }
+  :global(html[data-theme='light']) .flogo .on-dark { display: none; }
+  :global(html[data-theme='light']) .flogo::before { opacity: .6; }
+  .contact { list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 10px; color: var(--graphite); }
+  .ftr a { transition: color .3s; }
+  .ftr a:hover { color: var(--hi); }
+  .h { color: var(--hi); font-family: var(--mono); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 16px; }
+  .h.sp { margin-top: 30px; }
+  .cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .cols li a, .links a, .links button { display: inline-block; min-height: 24px; padding: 3px 0; }
+  .social { display: flex; gap: 8px; }
+  .rv { margin: 16px 0 0; font-size: .86rem; } .rv a { color: var(--champagne); text-decoration: underline; text-underline-offset: 3px; }
+  .social a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--hi); box-shadow: inset 0 0 0 1px var(--line); transition: background .3s, color .3s, transform .5s var(--ease-out); }
+  .social a:hover { background: var(--grad); color: #000; transform: translateY(-4px) rotate(-8deg); }
+  .mark { overflow: hidden; padding: 0 var(--gutter); line-height: .8; }
+  .mark span { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(2.6rem, 11.4vw, 12rem); letter-spacing: -0.07em; text-align: center; white-space: nowrap;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; transform-origin: 50% 100%; opacity: .9; }
+  .mark i { font-style: normal; color: #ff4d3a; -webkit-text-fill-color: #ff4d3a; }
+  .base { display: flex; justify-content: space-between; gap: 20px; padding-top: 26px; padding-bottom: 30px; flex-wrap: wrap; font-size: .82rem; border-top: 1px solid var(--line); margin-top: 10px; }
+  .base p { margin: 0; }
+  .links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .links button { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
+  .links button:hover { color: var(--hi); }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+</style>

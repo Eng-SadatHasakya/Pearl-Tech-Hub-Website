@@ -1,0 +1,26 @@
+---
+interface Props { big?: boolean; }
+const { big = false } = Astro.props;
+---
+<a href="/" class:list={['logo', { big }]} aria-label="Pearl Tech Hub home">
+  <span class="lm">
+    <img class="on-dark" src="/media/brand/mark-128.png" alt="" width="34" height="40" />
+    <img class="on-light" src="/media/brand/mark-light-128.png" alt="" width="34" height="40" />
+  </span>
+  <span class="wm notranslate" translate="no" aria-hidden="true"><b><i>.</i>pearl</b><small>tech hub</small></span>
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .lm { display: grid; transition: transform .8s var(--ease-out); }
+  .lm img { grid-area: 1 / 1; width: 26px; height: auto; filter: drop-shadow(0 0 14px rgba(255,140,60,.45)); }
+  .logo:hover .lm { transform: rotate(-12deg) scale(1.12); }
+  /* light mode: the logo with the black mouse, so the mouse stays visible on white */
+  .on-light { display: none; }
+  :global(html[data-theme='light']) .on-light { display: block; filter: drop-shadow(0 4px 10px rgba(240,120,20,.25)); }
+  :global(html[data-theme='light']) .on-dark { display: none; }
+  .wm { display: flex; flex-direction: column; line-height: .9; }
+  .wm b { font-family: var(--display); font-size: 1.12rem; font-weight: 500; letter-spacing: -0.04em; color: var(--hi); }
+  .wm b i { color: #ff4d3a; font-style: normal; }
+  .wm small { font-family: var(--mono); font-size: .58rem; font-weight: 500; color: var(--mist); letter-spacing: .2em; text-transform: uppercase; padding-left: 8px; margin-top: 3px; }
+  .big .lm img { width: 44px; } .big .wm b { font-size: 1.7rem; } .big .wm small { font-size: .7rem; }
+</style>

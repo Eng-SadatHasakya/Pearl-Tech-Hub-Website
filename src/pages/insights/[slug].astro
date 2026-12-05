@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { posts, type Post } from '../../data/posts';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Post };
+const more = posts.filter((o) => o.slug !== p.slug).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, image: `https://www.pearltechhub.com${p.img}`, publisher: { '@type': 'Organization', name: 'Pearl Tech Hub' }, description: p.summary };
+---
+<Base title={p.title} description={p.summary} image={p.img} schema={schema}>
+  <PageHero eyebrow={`${p.tag} · ${fmt(p.date)}`} title={p.title} lead={p.summary} crumbs={[{ label: 'Insights', href: '/insights/' }, { label: p.tag }]} />
+  <article class="section">
+    <div class="wrap art">
+      <div class="frame cover" data-reveal="zoom"><img src={p.img} alt="" /></div>
+      <div class="prose" set:html={p.body} data-reveal></div>
+      <div class="share" data-reveal>
+        <span class="mono muted">Share</span>
+        <a href={`https://wa.me/?text=${encodeURIComponent(p.title + ' https://www.pearltechhub.com/insights/' + p.slug + '/')}`} aria-label="Share on WhatsApp"><Icon name="whatsapp" size={18} /></a>
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://www.pearltechhub.com/insights/' + p.slug + '/')}`} aria-label="Share on LinkedIn"><Icon name="users" size={18} /></a>
+      </div>
+    </div>
+  </article>
+  <section class="section grey">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Keep reading</p>
+      <div class="grid g3" data-stagger="80">
+        {more.map((o) => <a class="tile" href={`/insights/${o.slug}/`}><div class="media"><img src={o.img} alt="" loading="lazy" /></div><div class="body"><small class="mono muted">{o.tag}</small><h3>{o.title}</h3><span class="more">Read <Icon name="arrow" size={16} class="arr" /></span></div></a>)}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .art { max-width: 860px; }
+  .cover { aspect-ratio: 16 / 9; margin: -100px 0 48px; position: relative; z-index: 2; box-shadow: var(--shadow-lift); }
+  .share { display: flex; gap: 10px; align-items: center; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .share a { width: 40px; height: 40px; border-radius: 12px; background: var(--grey); display: grid; place-items: center; transition: background .2s; }
+  .share a:hover { background: var(--orange); }
+  @media (max-width: 700px) { .cover { margin-top: 0; } }
+</style>
