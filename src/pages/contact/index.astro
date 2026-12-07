@@ -80,9 +80,12 @@ const topics = [
     if (q.get('topic') && [...topic.options].some((o) => o.value === q.get('topic'))) topic.value = q.get('topic')!;
     else if (q.get('topic')) topic.value = 'project';
     if (q.get('programme')) prog.value = q.get('programme')!;
+    // the lab planner sends its design here (topic=schools&msg=...)
     const plans = JSON.parse(document.getElementById('plan-names')?.textContent || '{}');
     const plan = q.get('plan');
     const msgBox = form.querySelector<HTMLTextAreaElement>('#f-msg')!;
+    const given = q.get('msg');
+    if (given && !msgBox.value) msgBox.value = given.slice(0, 3000);
     if (plan && plans[plan] && !msgBox.value) msgBox.value = plan === 'custom'
       ? ['Custom software: what it must do, who will use it, and by when:', ''].join('\n')
       : [`I am interested in: ${plans[plan]}.`, 'Organisation / what we do:', 'When we would like to start:', ''].join('\n');

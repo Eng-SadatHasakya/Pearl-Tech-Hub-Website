@@ -7,7 +7,7 @@ import { programmes } from '../data/programmes';
 import { cases, partners } from '../data/work';
 import Partners from '../components/Partners.astro';
 import { posts } from '../data/posts';
-import { site } from '../data/site';
+import { site, PLANNER } from '../data/site';
 
 const tiles = live('tile');
 const pro = programmes.filter((p) => p.track === 'professional');
@@ -185,6 +185,34 @@ const story = [
       <div class="btns center-btns" data-reveal>
         <a class="btn" href={site.apps.robotics} data-magnetic="0.4">Launch Robotics Explorer <Icon name="arrow-up-right" size={18} class="arr" /></a>
         <a class="btn ghost" href="/services/interactive-experiences/">Build an experience with us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAB PLANNER -->
+  <section class="section lplan">
+    <div class="wrap lp">
+      <div class="lp-l">
+        <p class="eyebrow" data-reveal>New · Lab planner</p>
+        <h2 data-reveal>Plan your school's computer lab <em>in 3D.</em></h2>
+        <p class="lead" data-reveal>Pick the seats and how the lab is run. See every desk, cable and server, the floor plan in millimetres and the network, then send the design to us for a quotation.</p>
+        <ul class="lp-facts" data-stagger="60">
+          <li><b>10 to 300</b><span>seats, one lab or two</span></li>
+          <li><b>3 set-ups</b><span>desktops, thin clients, central server</span></li>
+          <li><b>To scale</b><span>3D, floor plan, network</span></li>
+        </ul>
+        <div class="btns" data-reveal>
+          <a class="btn" href={PLANNER} target="_blank" rel="noopener" data-astro-reload data-magnetic="0.4">Open the lab planner <Icon name="arrow-up-right" size={18} class="arr" /></a>
+          <a class="btn ghost" href="/services/computer-labs/">Computer labs for schools</a>
+        </div>
+      </div>
+      <div class="lp-r stage" data-perspective>
+        <a class="browser" href={PLANNER} target="_blank" rel="noopener" data-astro-reload data-cursor="Open">
+          <div class="bar"><i></i><i></i><i></i><span>pearltechhub.com/services/computer-labs</span></div>
+          <img src="/media/shot/planner-3d.webp" alt="Lab planner: two labs of 150 seats, one above the other, run from one server room" loading="lazy" width="1600" height="900" />
+        </a>
+        <div class="float f3" data-parallax="0.5"><img src="/media/shot/planner-plan.webp" alt="" loading="lazy" /></div>
+        <div class="float f4" data-parallax="-0.45"><img src="/media/shot/planner-network.webp" alt="" loading="lazy" /></div>
       </div>
     </div>
   </section>
@@ -455,6 +483,17 @@ const story = [
   .f1 { left: -5%; bottom: -10%; } .f2 { right: -4%; top: -8%; }
   .center-btns { justify-content: center; margin-top: 80px; }
   @media (max-width: 800px) { .float { display: none; } }
+  /* lab planner */
+  .lp { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .lp-facts { list-style: none; padding: 0; margin: 28px 0 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .lp-facts li { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 4px; }
+  .lp-facts b { font-family: var(--display); font-weight: 500; font-size: 1.15rem; color: var(--hi); }
+  .lp-facts span { color: var(--mist); font-size: .88rem; }
+  .lp-r .float { width: 34%; }
+  .lp-r .float img { object-position: top left; }
+  .f3 { left: -7%; bottom: -14%; } .f4 { right: -5%; top: -12%; }
+  @media (max-width: 1000px) { .lp { grid-template-columns: 1fr; } .lp-r { margin-top: 12px; } }
+  @media (max-width: 560px) { .lp-facts { grid-template-columns: 1fr; } }
 
   /* academy list */
   .plist { position: relative; border-top: 1px solid var(--line); }

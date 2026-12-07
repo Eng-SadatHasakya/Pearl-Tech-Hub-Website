@@ -1,3 +1,6 @@
+/** the Lab Planner app (a separate build, not an Astro page): always opened in its own tab with data-astro-reload */
+export const PLANNER = '/services/computer-labs/planner/';
+
 export const site = {
   name: 'Pearl Tech Hub',
   tagline: 'Empowering innovators of tomorrow',

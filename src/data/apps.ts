@@ -1,6 +1,8 @@
 // The Pearl app family shown in the apps launcher (the grid button in the header).
 // To add a new product later (Pearl Identity, Pearl Coach, Pearl Mark …), add one entry here.
 export type PearlApp = { id: string; name: string; note: string; href: string; glyph: string; from: string; to: string; mark?: boolean; more?: boolean;
+  /** a separate app on this site: open in a new tab, bypassing the client router */
+  newTab?: boolean;
   /** the app's own logo (shown as is, like Google's launcher); iconLight = version for the light theme */
   icon?: string; iconLight?: string };
 
@@ -9,6 +11,7 @@ export const apps: PearlApp[] = [
   { id: 'schools', name: 'Pearl Schools', note: 'School management', href: 'https://sms.pearltechhub.com/', glyph: 'cap', from: '#ffc15a', to: '#ff7a1a', icon: '/media/brand/app-schools.png' },
   { id: 'lab', name: 'Virtual Lab', note: 'Science, robotics, AI', href: '/learn/', glyph: 'flask', from: '#5fe6de', to: '#2b7bff' },
   { id: 'explorer', name: 'Robotics Explorer', note: '3D robots + AI guide', href: 'https://www.pearltechhub.com/robotics/', glyph: 'robot', from: '#c08bff', to: '#5b3dff' },
+  { id: 'planner', name: 'Lab Planner', note: 'Design a computer lab', href: '/services/computer-labs/planner/', glyph: 'layout', newTab: true, from: '#ffd08a', to: '#ff7a3d' },
   { id: 'verify', name: 'Pearl Verify', note: 'Staff ID & attendance', href: 'https://www.pearltechhub.com/verify/admin.php', glyph: 'shield', from: '#5ff0a8', to: '#0e9f8f' },
   { id: 'academy', name: 'Pearl Academy', note: 'Courses & programmes', href: '/academy/', glyph: 'spark', from: '#ff86a2', to: '#b26bff' },
   { id: 'foundation', name: 'Foundation', note: 'Tech for every school', href: 'https://pearltechfoundation.pearltechhub.com/', glyph: 'heart', from: '#f6dcae', to: '#df8a32', icon: '/media/brand/app-foundation.png' },
@@ -28,5 +31,6 @@ export const glyphs: Record<string, string> = {
   book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
   news: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9h10M7 12.5h10M7 16h6"/>',
   chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9.5h18M9.5 9.5V21M13 13.5h4.5M13 17h4.5"/>',
   tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/>',
 };

@@ -11,6 +11,8 @@ export type Service = {
   process?: string[];
   proof: { label: string; href: string }[];
   stack: string[];
+  /** the page's own tool (Computer labs: the lab planner); its button comes first in the hero */
+  tool?: 'planner';
 };
 
 export const services: Service[] = [
@@ -165,7 +167,7 @@ export const services: Service[] = [
       'We then train the learners in coding, robotics and AI, and train teachers so the lab is used every week, not locked.',
     ],
     offer: [
-      { title: 'Lab setup', text: 'Computers, furniture layout, cabling, power and internet.' },
+      { title: 'Lab setup', text: 'Computers, furniture layout, cabling, power and internet, planned to scale before we start.' },
       { title: 'Payment on credit', text: 'Spread the cost so the lab opens now.' },
       { title: 'Software', text: 'Office, coding tools, Scratch, mBlock and the Pearl Virtual Lab.' },
       { title: 'Robotics kits', text: 'Arduino and robot kits for a school robotics club.' },
@@ -174,6 +176,7 @@ export const services: Service[] = [
     ],
     proof: [{ label: 'Programmes for schools', href: '/academy/for-schools/' }],
     stack: ['Windows', 'Networking', 'Scratch & mBlock', 'Arduino', 'Pearl Virtual Lab'],
+    tool: 'planner',
   },
   {
     slug: 'digital-marketing', name: 'Digital marketing & design', icon: 'megaphone', img: '/media/photo/marketing-team.webp',

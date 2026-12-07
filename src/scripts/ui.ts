@@ -227,6 +227,7 @@ function popups() {
     if (last && Date.now() - last < 150000) return;
     if (Date.now() - started < 20000 || !(scrolled || Date.now() - started > 45000)) return;
     if (/^\/contact\//.test(location.pathname)) return;               // not while filling in the form
+    if (document.querySelector('[data-planner].live')) return;         // not while designing a lab
     if (document.querySelector('[data-cookie]:not([hidden])')) return;  // after the cookie note
     if (document.querySelector('.drawer:not([hidden]), dialog[open], .mega:not([hidden]), #pearl-apps:not([hidden]), #pearl-langs:not([hidden])')) return;
     const p = next();

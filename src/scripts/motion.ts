@@ -79,7 +79,12 @@ function once() {
 
   // page curtain + teardown
   document.addEventListener('astro:before-swap', () => { ScrollTrigger.getAll().forEach((t) => t.kill()); gsap.killTweensOf('*'); });
-  document.addEventListener('astro:after-swap', () => { lenis?.scrollTo(0, { immediate: true }); });
+  // a new page starts at the top, or at its #section when the link named one (e.g. /services/computer-labs/#planner)
+  document.addEventListener('astro:after-swap', () => {
+    const el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    lenis?.scrollTo(0, { immediate: true });
+    if (el) requestAnimationFrame(() => lenis?.scrollTo(el, { offset: -100, immediate: true }));
+  });
 }
 
 /* ---------- text splitting that keeps inner markup (em, a, br) ---------- */

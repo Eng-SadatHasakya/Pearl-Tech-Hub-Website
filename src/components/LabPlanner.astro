@@ -1,0 +1,76 @@
+---
+// The Pearl Lab Planner on the Computer labs page: a school designs its lab (3D, floor plan, network) and sends it
+// to us for a quotation. The app lives in public/services/computer-labs/planner/ (tools/planner.py copies the public
+// build: school view, no prices). Every link opens it on its own page in a new tab, where it is the only thing on screen.
+import Icon from './Icon.astro';
+import { PLANNER } from '../data/site';
+const steps = [
+  { n: '01', title: 'How many seats', text: 'From a 10-seat starter room to two labs of 150, side by side or one above the other.' },
+  { n: '02', title: 'How it is run', text: 'Desktops on their own, thin clients on servers, or full PCs run from a central server.' },
+  { n: '03', title: 'Explore it, to scale', text: 'Walk through the 3D lab and click anything (a desk, a switch, a server) to see what it is, its specs and why it is there.' },
+  { n: '04', title: 'Send it to us', text: 'Request a quote: the form opens with your design and a link that reopens it. An engineer replies with the price.' },
+];
+const views = [
+  { img: '/media/shot/planner-room.webp', label: '3D lab', note: 'Click any part to learn what it is' },
+  { img: '/media/shot/planner-plan.webp', label: 'Floor plan', note: 'Every desk and socket, in millimetres' },
+  { img: '/media/shot/planner-network.webp', label: 'Network', note: 'Switches, servers, IP plan, cabling' },
+];
+---
+<section class="section planner" id="planner">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow" data-reveal>Lab planner · free to use</p>
+        <h2 data-reveal>Design your lab <em>before we build it.</em></h2>
+        <p class="lead" data-reveal>Choose the seats and how the lab is run. The planner draws the room in 3D, the floor plan to scale and the whole network, the way our engineers would install it. When it looks right, send it to us for a quotation.</p>
+      </div>
+    </div>
+
+    <a class="pl-stage" href={PLANNER} target="_blank" rel="noopener" data-astro-reload data-reveal data-cursor="Open">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>pearltechhub.com/services/computer-labs/planner</span></div>
+        <div class="pl-view">
+          <img src="/media/shot/planner-3d.webp" alt="The lab planner showing two labs of 150 seats, one above the other, with the server room" loading="lazy" width="1600" height="900" />
+          <div class="pl-cover">
+            <span class="btn pl-start">Open the lab planner <Icon name="arrow-up-right" size={18} class="arr" /></span>
+            <small>Opens in a new tab. Runs in your browser, nothing to install.</small>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <ol class="pl-steps" data-stagger="80">
+      {steps.map((s) => <li><span class="mono">{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ol>
+
+    <div class="grid g3 pl-views" data-stagger="80">
+      {views.map((v) => (
+        <a class="tile" href={PLANNER} target="_blank" rel="noopener" data-astro-reload data-cursor="Open">
+          <div class="media"><img src={v.img} alt={`Lab planner: ${v.label}`} loading="lazy" /></div>
+          <div class="body"><h3>{v.label}</h3><p>{v.note}</p></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pl-stage { display: block; max-width: 1320px; margin: 0 auto; color: inherit; }
+  .pl-view { position: relative; aspect-ratio: 16 / 9; background: #0f1015; overflow: hidden; }
+  .pl-view img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform 1.2s var(--ease-out); }
+  .pl-stage:hover .pl-view img { transform: scale(1.02); }
+  .pl-cover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center;
+    background: radial-gradient(60% 60% at 50% 55%, rgba(5,5,7,.55), rgba(5,5,7,.15) 70%, transparent); }
+  .pl-cover small { color: #e9e5ee; font-size: .85rem; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+  .pl-start { font-size: 1.05rem; padding: 18px 30px; box-shadow: 0 20px 60px -10px rgba(255, 140, 60, .55); }
+  .pl-steps { list-style: none; padding: 0; margin: clamp(36px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .pl-steps li { border-top: 1px solid var(--line); padding-top: 18px; }
+  .pl-steps .mono { color: var(--amber); font-size: .8rem; letter-spacing: .1em; }
+  .pl-steps h3 { margin: 10px 0 8px; font-size: 1.15rem; }
+  .pl-steps p { color: var(--mist); margin: 0; }
+  .pl-views { margin-top: clamp(36px, 5vw, 64px); }
+  .pl-views .media img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+  @media (max-width: 1000px) { .pl-steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 899px) { .pl-view { aspect-ratio: 4 / 3; } .pl-start { font-size: .95rem; padding: 14px 22px; } }
+  @media (max-width: 600px) { .pl-steps { grid-template-columns: 1fr; } }
+</style>

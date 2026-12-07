@@ -70,6 +70,7 @@ content in src/data/*.ts -> Astro builds static pages -> uploaded over FTPS -> s
 | **Themes** | Dark by default, light theme with its own logo, remembered per visitor |
 | **Academy** | Programme pages with modules, outcomes, tools and projects, generated from data |
 | **Services** | One landing page per service, titled "&lt;Service&gt; in Kampala, Uganda", with Service schema |
+| **Lab Planner** | `/services/computer-labs/planner/`: schools design a computer lab (3D lab where every part can be clicked for what it is, its specs and why it is there; floor plan to scale; network) and send it for a quotation. A separate app, opened in its own tab; `tools/planner.py` copies in its public build, which carries no prices |
 | **Contact** | Validated form, Turnstile, enquiries stored outside the web root and emailed (Brevo or PHP mail) |
 | **SEO** | Sitemap, robots.txt, canonical URLs, Open Graph, Organization + ProfessionalService JSON-LD, redirects from every old WordPress address |
 
@@ -146,7 +147,7 @@ public/
   api/           contact.php (+ .htaccess allowing only that file)
   fonts/         self-hosted Unbounded, Inter Tight, Instrument Serif, JetBrains Mono (OFL)
   .htaccess      https + www, caching, security headers, redirects from the old WordPress addresses
-tools/           check.py (browser checks), shot.py, media.py, drone-still.py (renders the drone's still picture)
+tools/           check.py (browser checks), shot.py, media.py, drone-still.py (renders the drone's still picture), planner.py (copies in the Lab Planner)
 docs/            LAUNCH.md (launch checklist), CONTENT.md (how to edit content)
 ```
 

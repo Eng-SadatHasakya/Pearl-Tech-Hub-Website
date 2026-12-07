@@ -129,7 +129,7 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
       <div class="ap-box">
         <div class="ap-grid">
           {main.map((a, i) => (
-            <a class="ap" href={a.href} style={`--i:${i};--from:${a.from};--to:${a.to}`}>
+            <a class="ap" href={a.href} {...(a.newTab ? { target: '_blank', rel: 'noopener', 'data-astro-reload': true } : {})} style={`--i:${i};--from:${a.from};--to:${a.to}`}>
               <span class:list={['ap-ic', { real: a.icon }]}>{a.icon ? <><img class:list={[{ 'on-dark': a.iconLight }]} src={a.icon} alt="" width="46" height="46" loading="lazy" />{a.iconLight && <img class="on-light" src={a.iconLight} alt="" width="46" height="46" loading="lazy" />}</> : <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={glyphs[a.glyph]} />}</span>
               <b class="notranslate">{a.name}</b>
             </a>
@@ -140,7 +140,7 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
         <p class="ap-h">More from Pearl</p>
         <div class="ap-grid">
           {more.map((a, i) => (
-            <a class="ap" href={a.href} style={`--i:${i + main.length};--from:${a.from};--to:${a.to}`}>
+            <a class="ap" href={a.href} {...(a.newTab ? { target: '_blank', rel: 'noopener', 'data-astro-reload': true } : {})} style={`--i:${i + main.length};--from:${a.from};--to:${a.to}`}>
               <span class:list={['ap-ic', { real: a.icon }]}>{a.icon ? <><img class:list={[{ 'on-dark': a.iconLight }]} src={a.icon} alt="" width="46" height="46" loading="lazy" />{a.iconLight && <img class="on-light" src={a.iconLight} alt="" width="46" height="46" loading="lazy" />}</> : <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={glyphs[a.glyph]} />}</span>
               <b>{a.name}</b>
             </a>

@@ -4,8 +4,9 @@ import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import { services, type Service } from '../../data/services';
 import PriceCards from '../../components/PriceCards.astro';
+import LabPlanner from '../../components/LabPlanner.astro';
 import { websitePlans, systemPlans } from '../../data/pricing';
-import { site } from '../../data/site';
+import { site, PLANNER } from '../../data/site';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -23,8 +24,13 @@ const schema = {
 <Base title={`${s.name} in ${where}`} description={`${s.short} Pearl Tech Hub, Naguru, Kampala: serving clients across Uganda.`} image={s.img} schema={schema}>
   <PageHero eyebrow={`Service · ${where}`} title={s.name} lead={s.short} img={s.img} crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: s.name }]}>
     <div class="btns" style="margin-top:28px" data-reveal>
-      <a class="btn" href={`/contact/?topic=${s.slug}`}>Talk to an engineer <Icon name="arrow" size={18} class="arr" /></a>
-      <a class="btn ghost" href="/work/">See our work</a>
+      {s.tool === 'planner' ? (<>
+        <a class="btn" href={PLANNER} target="_blank" rel="noopener" data-astro-reload>Open the lab planner <Icon name="arrow-up-right" size={18} class="arr" /></a>
+        <a class="btn ghost" href="/contact/?topic=schools">Talk to an engineer</a>
+      </>) : (<>
+        <a class="btn" href={`/contact/?topic=${s.slug}`}>Talk to an engineer <Icon name="arrow" size={18} class="arr" /></a>
+        <a class="btn ghost" href="/work/">See our work</a>
+      </>)}
     </div>
   </PageHero>
 
@@ -37,6 +43,8 @@ const schema = {
       <div class="prose" data-stagger="80">{s.intro.map((t) => <p>{t}</p>)}</div>
     </div>
   </section>
+
+  {s.tool === 'planner' && <LabPlanner />}
 
   <section class="section grey">
     <div class="wrap">
